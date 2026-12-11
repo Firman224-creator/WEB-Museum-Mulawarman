@@ -137,7 +137,7 @@
 
     <!-- HOME VIEW -->
     <div id="home-view" class="flex-grow flex flex-col">
-        <section class="relative flex min-h-[70vh] items-center overflow-hidden">
+        <section class="relative flex min-h-[70vh] flex-grow items-center overflow-hidden">
             <img src="museum.jpeg" alt="Latar halaman Beranda" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
             <div class="absolute inset-0 bg-slate-950/70 pointer-events-none"></div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 relative z-10 text-center">
@@ -151,9 +151,15 @@
                 <p class="mt-6 text-lg md:text-xl text-emerald-50 max-w-3xl mx-auto font-light leading-relaxed">
                     Jelajahi warisan sejarah Kesultanan Kutai Kartanegara ing Martadipura secara interaktif, mendalam, dan terstruktur untuk semua kalangan.
                 </p>
-                <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="#" onclick="showSection('katalog-view'); return false;" class="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold rounded-lg text-kutai-green bg-kutai-gold hover:bg-yellow-400 shadow-lg transition-all">
+                <div class="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center">
+                    <a href="#" onclick="showSection('katalog-view'); return false;" class="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold rounded-lg text-white bg-emerald-800/50 hover:bg-emerald-700/70 border border-emerald-700 transition-all">
                         Lihat Katalog Modul
+                    </a>
+                    <button type="button" onclick="startCourse('Sejarah Kesultanan Kutai Kartanegara', 'sejarah'); loadLesson(4);" class="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold rounded-lg text-white bg-emerald-800/50 hover:bg-emerald-700/70 border border-emerald-700 transition-all">
+                        Uji Kemampuan
+                    </button>
+                    <a href="#" onclick="showSection('koleksi-view'); return false;" class="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold rounded-lg text-white bg-emerald-800/50 hover:bg-emerald-700/70 border border-emerald-700 transition-all">
+                        Koleksi
                     </a>
                     <a href="#" onclick="showSection('tentang-view'); return false;" class="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold rounded-lg text-white bg-emerald-800/50 hover:bg-emerald-700/70 border border-emerald-700 transition-all">
                         Tentang Museum
