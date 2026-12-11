@@ -65,12 +65,13 @@
                     </div>
                 </div>
 
-                <div class="hidden md:flex items-center space-x-8">
-                    <nav class="flex space-x-6 font-medium text-sm lg:text-base">
-                        <a href="#" onclick="showSection('home-view'); return false;" class="text-kutai-gold border-b-2 border-kutai-gold pb-1 transition-colors hover:text-white">Beranda</a>
-                        <a href="#" onclick="showSection('katalog-view'); return false;" class="text-slate-200 hover:text-white border-b-2 border-transparent hover:border-white pb-1 transition-colors">Katalog Modul</a>
-                        <a href="#" onclick="showSection('koleksi-view'); return false;" class="text-slate-200 hover:text-white border-b-2 border-transparent hover:border-white pb-1 transition-colors">Koleksi</a>
-                        <a href="#" onclick="showSection('tentang-view'); return false;" class="text-slate-200 hover:text-white border-b-2 border-transparent hover:border-white pb-1 transition-colors">Tentang Museum</a>
+                <div class="hidden md:flex items-center space-x-4 lg:space-x-8">
+                    <nav class="flex space-x-2 lg:space-x-6 font-medium text-sm lg:text-base">
+                        <a href="#" data-nav-key="home" onclick="showSection('home-view'); return false;" class="rounded-md border border-kutai-gold px-3 py-1 text-slate-200 transition-colors hover:bg-kutai-gold/10 hover:text-kutai-gold">Beranda</a>
+                        <a href="#" data-nav-key="katalog" onclick="showSection('katalog-view'); return false;" class="rounded-md border border-kutai-gold px-3 py-1 text-slate-200 transition-colors hover:bg-kutai-gold/10 hover:text-kutai-gold">Katalog Modul</a>
+                        <button type="button" data-nav-key="quiz" onclick="startCourse('Sejarah Kesultanan Kutai Kartanegara', 'sejarah'); loadLesson(4);" class="text-slate-200 hover:text-kutai-gold border border-kutai-gold rounded-md px-3 py-1 transition-colors whitespace-nowrap">Uji Pemahaman</button>
+                        <a href="#" data-nav-key="koleksi" onclick="showSection('koleksi-view'); return false;" class="rounded-md border border-kutai-gold px-3 py-1 text-slate-200 transition-colors hover:bg-kutai-gold/10 hover:text-kutai-gold">Koleksi</a>
+                        <a href="#" data-nav-key="tentang" onclick="showSection('tentang-view'); return false;" class="rounded-md border border-kutai-gold px-3 py-1 text-slate-200 transition-colors hover:bg-kutai-gold/10 hover:text-kutai-gold">Tentang Museum</a>
                     </nav>
                     <div class="pl-6 border-l border-emerald-700/50" id="auth-container-desktop">
                         <button onclick="showLoginModal()" class="bg-kutai-gold text-kutai-green px-6 py-2.5 rounded-lg font-bold hover:bg-yellow-400 hover:shadow-lg transition-all duration-200">
@@ -91,10 +92,11 @@
 
         <div id="mobile-menu" class="hidden md:hidden bg-kutai-green border-t border-emerald-800/50 shadow-2xl absolute w-full left-0">
             <div class="px-4 pt-4 pb-6 space-y-3">
-                <a href="#" onclick="showSection('home-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg font-semibold text-kutai-gold bg-emerald-900/50">Beranda</a>
-                <a href="#" onclick="showSection('katalog-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg font-medium text-slate-200">Katalog Modul</a>
-                <a href="#" onclick="showSection('koleksi-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg font-medium text-slate-200">Koleksi</a>
-                <a href="#" onclick="showSection('tentang-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg font-medium text-slate-200">Tentang Museum</a>
+                <a href="#" data-nav-key="home" onclick="showSection('home-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg border border-kutai-gold font-semibold text-slate-200">Beranda</a>
+                <a href="#" data-nav-key="katalog" onclick="showSection('katalog-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg border border-kutai-gold font-medium text-slate-200">Katalog Modul</a>
+                <button type="button" data-nav-key="quiz" onclick="startCourse('Sejarah Kesultanan Kutai Kartanegara', 'sejarah'); loadLesson(4); closeMobileMenu();" class="block w-full text-left px-4 py-3 rounded-lg border border-kutai-gold font-medium text-slate-200">Uji Pemahaman</button>
+                <a href="#" data-nav-key="koleksi" onclick="showSection('koleksi-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg border border-kutai-gold font-medium text-slate-200">Koleksi</a>
+                <a href="#" data-nav-key="tentang" onclick="showSection('tentang-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg border border-kutai-gold font-medium text-slate-200">Tentang Museum</a>
                 <div class="pt-4 border-t border-emerald-800/50" id="auth-container-mobile">
                     <button onclick="showLoginModal(); closeMobileMenu();" class="w-full block px-4 py-3 rounded-lg font-bold text-kutai-green bg-kutai-gold text-center">
                         Masuk ke Akun
@@ -135,8 +137,8 @@
 
     <!-- HOME VIEW -->
     <div id="home-view" class="flex-grow flex flex-col">
-        <section class="relative overflow-hidden">
-            <img src="museum.jpeg" alt="Latar halaman Beranda" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+        <section class="relative flex min-h-[70vh] items-center overflow-hidden">
+            <img src="museum.jpeg" alt="Latar halaman Beranda" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
             <div class="absolute inset-0 bg-slate-950/70 pointer-events-none"></div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 relative z-10 text-center">
                 <span class="inline-block py-1.5 px-4 rounded-full bg-kutai-gold/20 text-kutai-gold font-semibold text-sm mb-6 border border-kutai-gold/30 backdrop-blur-sm">
@@ -671,6 +673,14 @@
             `;
         }
 
+        function setActiveNavigation(activeKey) {
+            document.querySelectorAll('[data-nav-key]').forEach(item => {
+                const isActive = item.dataset.navKey === activeKey;
+                item.classList.toggle('text-kutai-gold', isActive);
+                item.classList.toggle('text-slate-200', !isActive);
+            });
+        }
+
         function showSection(viewId) {
             Object.values(views).forEach(view => {
                 if (view) {
@@ -684,6 +694,15 @@
                 target.classList.add('flex');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
+
+            const activeNavigation = {
+                'home-view': 'home',
+                'katalog-view': 'katalog',
+                'koleksi-view': 'koleksi',
+                'koleksi-detail-view': 'koleksi',
+                'tentang-view': 'tentang'
+            };
+            setActiveNavigation(activeNavigation[viewId] || null);
         }
 
         function closeMobileMenu() {
@@ -716,6 +735,7 @@
 
         function loadLesson(lessonId) {
             currentLessonId = lessonId;
+            setActiveNavigation(lessonId === 4 ? 'quiz' : null);
             const lesson = coursesData[currentCourseId][lessonId];
             if (!lesson) return;
 
