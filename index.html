@@ -68,7 +68,7 @@
                 <div class="hidden md:flex items-center space-x-8">
                     <nav class="flex space-x-6 font-medium text-sm lg:text-base">
                         <a href="#" onclick="showSection('home-view'); return false;" class="text-kutai-gold border-b-2 border-kutai-gold pb-1 transition-colors hover:text-white">Beranda</a>
-                        <a href="#" onclick="showSection('home-view'); setTimeout(() => document.getElementById('katalog').scrollIntoView({behavior: 'smooth'}), 100); return false;" class="text-slate-200 hover:text-white border-b-2 border-transparent hover:border-white pb-1 transition-colors">Katalog Modul</a>
+                        <a href="#" onclick="showSection('katalog-view'); return false;" class="text-slate-200 hover:text-white border-b-2 border-transparent hover:border-white pb-1 transition-colors">Katalog Modul</a>
                         <a href="#" onclick="showSection('koleksi-view'); return false;" class="text-slate-200 hover:text-white border-b-2 border-transparent hover:border-white pb-1 transition-colors">Koleksi</a>
                         <a href="#" onclick="showSection('tentang-view'); return false;" class="text-slate-200 hover:text-white border-b-2 border-transparent hover:border-white pb-1 transition-colors">Tentang Museum</a>
                     </nav>
@@ -92,7 +92,7 @@
         <div id="mobile-menu" class="hidden md:hidden bg-kutai-green border-t border-emerald-800/50 shadow-2xl absolute w-full left-0">
             <div class="px-4 pt-4 pb-6 space-y-3">
                 <a href="#" onclick="showSection('home-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg font-semibold text-kutai-gold bg-emerald-900/50">Beranda</a>
-                <a href="#" onclick="showSection('home-view'); setTimeout(() => document.getElementById('katalog').scrollIntoView(), 100); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg font-medium text-slate-200">Katalog Modul</a>
+                <a href="#" onclick="showSection('katalog-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg font-medium text-slate-200">Katalog Modul</a>
                 <a href="#" onclick="showSection('koleksi-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg font-medium text-slate-200">Koleksi</a>
                 <a href="#" onclick="showSection('tentang-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg font-medium text-slate-200">Tentang Museum</a>
                 <div class="pt-4 border-t border-emerald-800/50" id="auth-container-mobile">
@@ -135,11 +135,9 @@
 
     <!-- HOME VIEW -->
     <div id="home-view" class="flex-grow flex flex-col">
-        <section class="relative bg-kutai-green overflow-hidden">
-            <div class="absolute inset-0 opacity-10 pointer-events-none">
-                <div class="absolute top-0 left-1/4 w-96 h-96 bg-kutai-gold rounded-full filter blur-[100px]"></div>
-                <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-300 rounded-full filter blur-[100px]"></div>
-            </div>
+        <section class="relative overflow-hidden">
+            <img src="museum.jpeg" alt="Latar halaman Beranda" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+            <div class="absolute inset-0 bg-slate-950/70 pointer-events-none"></div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 relative z-10 text-center">
                 <span class="inline-block py-1.5 px-4 rounded-full bg-kutai-gold/20 text-kutai-gold font-semibold text-sm mb-6 border border-kutai-gold/30 backdrop-blur-sm">
                     Pusat Edukasi Budaya Kalimantan Timur
@@ -152,7 +150,7 @@
                     Jelajahi warisan sejarah Kesultanan Kutai Kartanegara ing Martadipura secara interaktif, mendalam, dan terstruktur untuk semua kalangan.
                 </p>
                 <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="#katalog" class="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold rounded-lg text-kutai-green bg-kutai-gold hover:bg-yellow-400 shadow-lg transition-all">
+                    <a href="#" onclick="showSection('katalog-view'); return false;" class="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold rounded-lg text-kutai-green bg-kutai-gold hover:bg-yellow-400 shadow-lg transition-all">
                         Lihat Katalog Modul
                     </a>
                     <a href="#" onclick="showSection('tentang-view'); return false;" class="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold rounded-lg text-white bg-emerald-800/50 hover:bg-emerald-700/70 border border-emerald-700 transition-all">
@@ -161,7 +159,10 @@
                 </div>
             </div>
         </section>
+    </div>
 
+    <!-- KATALOG VIEW -->
+    <div id="katalog-view" class="hidden flex-grow flex-col bg-kutai-light w-full">
         <section id="katalog" class="py-20 bg-kutai-light flex-grow">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
@@ -293,7 +294,7 @@
                 <img src="museum.jpeg" alt="Museum Mulawarman" class="w-full h-full object-cover rounded-xl shadow-md">
             </div>
 
-            <div class="prose prose-lg max-w-none text-slate-600 mb-16 space-y-6">
+            <div class="prose prose-lg max-w-none text-slate-600 text-justify mb-16 space-y-6 [&>p]:indent-8">
                 <p>Museum Mulawarman berlokasi di Tenggarong, Kabupaten Kutai Kartanegara, Kalimantan Timur. Kompleks megah ini dulunya merupakan istana resmi Kesultanan Kutai Kartanegara ing Martadipura yang dibangun pada dekade 1930-an oleh perusahaan arsitek Belanda HBM.</p>
                 <p>Setelah penggabungan wilayah ke dalam Republik Indonesia, bangunan ini diresmikan sebagai museum pada tahun 1971. Misi utamanya adalah merawat, mengkonservasi, dan menyajikan kekayaan sejarah kesultanan serta kebudayaan masyarakat Dayak pedalaman Mahakam.</p>
             </div>
@@ -379,6 +380,7 @@
     <script>
         const views = {
             'home-view': document.getElementById('home-view'),
+            'katalog-view': document.getElementById('katalog-view'),
             'koleksi-view': document.getElementById('koleksi-view'),
             'koleksi-detail-view': document.getElementById('koleksi-detail-view'),
             'tentang-view': document.getElementById('tentang-view'),
