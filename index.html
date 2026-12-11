@@ -384,6 +384,35 @@
         </article>
     </div>
 
+    <!-- AI CHAT WIDGET -->
+    <button id="ai-chat-toggle" type="button" aria-expanded="false" aria-controls="ai-chat-panel" class="fixed bottom-6 right-6 z-[80] inline-flex items-center gap-2 rounded-full bg-kutai-green px-5 py-3 font-bold text-white shadow-xl transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-kutai-gold">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4-.832L3 20l1.2-3.6A7.53 7.53 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+        Tanya AI
+    </button>
+
+    <section id="ai-chat-panel" role="dialog" aria-modal="false" aria-labelledby="ai-chat-title" class="hidden fixed bottom-24 right-4 z-[80] flex h-[26rem] max-h-[70vh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:right-6 sm:w-96">
+        <header class="flex items-center justify-between bg-kutai-green px-4 py-3 text-white">
+            <div>
+                <h2 id="ai-chat-title" class="font-bold">Tanya AI Museum</h2>
+                <p class="text-xs text-emerald-100">Asisten edukasi Museum Mulawarman</p>
+            </div>
+            <button id="ai-chat-close" type="button" aria-label="Tutup chat AI" class="rounded-lg p-2 text-white hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-kutai-gold">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </header>
+        <div id="ai-chat-messages" role="log" aria-live="polite" class="custom-scrollbar flex-1 space-y-3 overflow-y-auto p-4"></div>
+        <p id="ai-chat-status" role="status" aria-live="polite" class="px-4 pb-2 text-xs text-slate-500">Pertanyaan dikirim ke layanan AI yang dikonfigurasi.</p>
+        <form id="ai-chat-form" class="flex items-end gap-2 border-t border-slate-200 p-3">
+            <label for="ai-chat-input" class="sr-only">Tulis pertanyaan Anda</label>
+            <textarea id="ai-chat-input" rows="2" maxlength="2000" required placeholder="Tulis pertanyaan..." class="max-h-24 min-h-11 flex-1 resize-y rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-kutai-green focus:outline-none focus:ring-2 focus:ring-kutai-green/20"></textarea>
+            <button id="ai-chat-send" type="submit" class="rounded-lg bg-kutai-green px-4 py-2.5 font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50">Kirim</button>
+        </form>
+    </section>
+
     <!-- JAVASCRIPT LOGIC -->
     <script>
         const views = {
@@ -407,6 +436,15 @@
         
         const loginModal = document.getElementById('login-modal');
         const loginModalContent = document.getElementById('login-modal-content');
+        const aiChatToggle = document.getElementById('ai-chat-toggle');
+        const aiChatPanel = document.getElementById('ai-chat-panel');
+        const aiChatClose = document.getElementById('ai-chat-close');
+        const aiChatMessagesElement = document.getElementById('ai-chat-messages');
+        const aiChatForm = document.getElementById('ai-chat-form');
+        const aiChatInput = document.getElementById('ai-chat-input');
+        const aiChatSend = document.getElementById('ai-chat-send');
+        const aiChatStatus = document.getElementById('ai-chat-status');
+        const aiConversation = [];
 
         let currentCourseId = 'sejarah';
         let currentLessonId = 1;
@@ -725,6 +763,7 @@
             if (event.key === 'Escape') {
                 closeMobileMenu();
                 if (!loginModal.classList.contains('hidden')) closeLoginModal();
+                if (!aiChatPanel.classList.contains('hidden')) setAIChatOpen(false);
             }
         });
 
@@ -908,6 +947,75 @@
                 mobAuth.innerHTML = `<button onclick="showLoginModal()" class="w-full block px-4 py-3 rounded-lg font-bold text-kutai-green bg-kutai-gold text-center">Masuk ke Akun</button>`;
             }
         }
+
+        function setAIChatOpen(isOpen) {
+            aiChatPanel.classList.toggle('hidden', !isOpen);
+            aiChatToggle.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen) aiChatInput.focus();
+        }
+
+        function renderAIChatMessage(role, content) {
+            const message = document.createElement('div');
+            message.className = role === 'user'
+                ? 'ml-auto max-w-[85%] whitespace-pre-wrap break-words rounded-xl bg-kutai-green px-3 py-2 text-sm text-white'
+                : 'mr-auto max-w-[85%] whitespace-pre-wrap break-words rounded-xl bg-slate-100 px-3 py-2 text-sm text-slate-800';
+            message.textContent = content;
+            aiChatMessagesElement.appendChild(message);
+            aiChatMessagesElement.scrollTop = aiChatMessagesElement.scrollHeight;
+        }
+
+        aiChatToggle.addEventListener('click', () => {
+            setAIChatOpen(aiChatPanel.classList.contains('hidden'));
+        });
+        aiChatClose.addEventListener('click', () => setAIChatOpen(false));
+
+        const welcomeMessage = 'Halo! Saya asisten AI Museum Mulawarman. Silakan tanyakan tentang museum, sejarah, koleksi, atau materi edukasi.';
+        aiConversation.push({ role: 'assistant', content: welcomeMessage });
+        renderAIChatMessage('assistant', welcomeMessage);
+
+        aiChatForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const content = aiChatInput.value.trim();
+            if (!content) return;
+
+            aiConversation.push({ role: 'user', content });
+            renderAIChatMessage('user', content);
+            aiChatInput.value = '';
+            aiChatSend.disabled = true;
+            aiChatStatus.classList.remove('text-red-600');
+            aiChatStatus.textContent = 'AI sedang menyiapkan jawaban...';
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ messages: aiConversation.slice(-12) })
+                });
+                let result;
+                try {
+                    result = await response.json();
+                } catch {
+                    throw new Error('Balasan server AI tidak dapat dibaca.');
+                }
+                if (!response.ok) throw new Error(result.error || `Permintaan gagal (${response.status}).`);
+                if (typeof result.reply !== 'string' || !result.reply.trim()) {
+                    throw new Error('Layanan AI tidak mengirim jawaban.');
+                }
+
+                const reply = result.reply.trim();
+                aiConversation.push({ role: 'assistant', content: reply });
+                if (aiConversation.length > 12) aiConversation.splice(0, aiConversation.length - 12);
+                renderAIChatMessage('assistant', reply);
+                aiChatStatus.classList.remove('text-red-600');
+                aiChatStatus.textContent = 'Pertanyaan dikirim ke layanan AI yang dikonfigurasi.';
+            } catch (error) {
+                aiChatStatus.classList.add('text-red-600');
+                aiChatStatus.textContent = `Gagal mendapat jawaban: ${error.message}`;
+            } finally {
+                aiChatSend.disabled = false;
+                aiChatInput.focus();
+            }
+        });
 
         showSection('home-view');
     </script>
