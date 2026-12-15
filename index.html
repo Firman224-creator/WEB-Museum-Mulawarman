@@ -26,6 +26,59 @@
         body, html {
             font-family: "Times New Roman", Times, serif;
         }
+        body {
+            background-color: #eee5d3;
+            background-image:
+                radial-gradient(rgba(111, 83, 43, 0.07) 0.6px, transparent 0.8px),
+                repeating-linear-gradient(0deg, rgba(151, 118, 65, 0.025) 0 1px, transparent 1px 5px);
+            background-size: 8px 8px, 100% 6px;
+        }
+        .paper-surface {
+            position: relative;
+            isolation: isolate;
+        }
+        .paper-surface::before {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background-color: #fbf5e8;
+            background-image:
+                radial-gradient(rgba(111, 83, 43, 0.065) 0.6px, transparent 0.8px),
+                repeating-linear-gradient(0deg, rgba(151, 118, 65, 0.022) 0 1px, transparent 1px 5px);
+            background-size: 8px 8px, 100% 6px;
+            clip-path: polygon(
+                0 0.8%, 4% 0.2%, 8% 1.2%, 12% 0.35%, 16% 1.1%, 20% 0.15%,
+                24% 0.95%, 28% 0.25%, 32% 1.35%, 36% 0.2%, 40% 1.05%, 44% 0.3%,
+                48% 1.3%, 52% 0.1%, 56% 0.9%, 60% 0.25%, 64% 1.4%, 68% 0.2%,
+                72% 1.05%, 76% 0.15%, 80% 1.25%, 84% 0.25%, 88% 1.1%, 92% 0.2%,
+                96% 1.25%, 100% 0.3%, 100% 99.2%, 96% 99.75%, 92% 98.8%, 88% 99.65%,
+                84% 98.9%, 80% 99.85%, 76% 99.05%, 72% 99.75%, 68% 98.65%, 64% 99.8%,
+                60% 98.95%, 56% 99.7%, 52% 98.7%, 48% 99.9%, 44% 99.1%, 40% 99.75%,
+                36% 98.6%, 32% 99.8%, 28% 98.95%, 24% 99.85%, 20% 99.05%, 16% 99.75%,
+                12% 98.65%, 8% 99.8%, 4% 98.9%, 0 99.7%
+            );
+            -webkit-clip-path: polygon(
+                0 0.8%, 4% 0.2%, 8% 1.2%, 12% 0.35%, 16% 1.1%, 20% 0.15%,
+                24% 0.95%, 28% 0.25%, 32% 1.35%, 36% 0.2%, 40% 1.05%, 44% 0.3%,
+                48% 1.3%, 52% 0.1%, 56% 0.9%, 60% 0.25%, 64% 1.4%, 68% 0.2%,
+                72% 1.05%, 76% 0.15%, 80% 1.25%, 84% 0.25%, 88% 1.1%, 92% 0.2%,
+                96% 1.25%, 100% 0.3%, 100% 99.2%, 96% 99.75%, 92% 98.8%, 88% 99.65%,
+                84% 98.9%, 80% 99.85%, 76% 99.05%, 72% 99.75%, 68% 98.65%, 64% 99.8%,
+                60% 98.95%, 56% 99.7%, 52% 98.7%, 48% 99.9%, 44% 99.1%, 40% 99.75%,
+                36% 98.6%, 32% 99.8%, 28% 98.95%, 24% 99.85%, 20% 99.05%, 16% 99.75%,
+                12% 98.65%, 8% 99.8%, 4% 98.9%, 0 99.7%
+            );
+            filter: drop-shadow(0 3px 4px rgba(86, 63, 31, 0.12));
+            content: "";
+            pointer-events: none;
+        }
+        #katalog-view.paper-surface,
+        #koleksi-view.paper-surface,
+        #koleksi-detail-view.paper-surface,
+        #tentang-view.paper-surface,
+        #course-view.paper-surface {
+            background: transparent;
+        }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
@@ -34,6 +87,21 @@
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+        .section-enter-from-right { animation: sectionSlideFromRight 1.1s cubic-bezier(0.4, 0, 0.2, 1) both; }
+        .section-enter-from-left { animation: sectionSlideFromLeft 1.1s cubic-bezier(0.4, 0, 0.2, 1) both; }
+        .lesson-enter { animation: lessonEnter 0.7s cubic-bezier(0.4, 0, 0.2, 1) both; }
+        @keyframes sectionSlideFromRight {
+            from { opacity: 0; transform: translateX(52px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes sectionSlideFromLeft {
+            from { opacity: 0; transform: translateX(-52px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes lessonEnter {
+            from { opacity: 0; transform: translateX(24px); }
+            to { opacity: 1; transform: translateX(0); }
         }
         .welcome-popup.is-open {
             display: flex;
@@ -49,7 +117,17 @@
         @keyframes popupBackdropOut { from { opacity: 1; } to { opacity: 0; } }
         @keyframes popupCardIn { from { opacity: 0; transform: translateY(18px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
         @keyframes popupCardOut { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(10px) scale(0.97); } }
+        @media (max-width: 639px) {
+            .welcome-popup.is-closing .welcome-popup-card {
+                animation: popupCardOutMobile 0.2s ease-in both;
+            }
+            @keyframes popupCardOutMobile {
+                from { opacity: 1; transform: translateY(0) scale(1); }
+                to { opacity: 0; transform: translateY(28px) scale(0.94); }
+            }
+        }
         @media (prefers-reduced-motion: reduce) {
+            .section-enter-from-right, .section-enter-from-left, .lesson-enter { animation-duration: 0.01ms; }
             .welcome-popup.is-open, .welcome-popup.is-closing,
             .welcome-popup-card, .welcome-popup.is-closing .welcome-popup-card {
                 animation-duration: 0.01ms;
@@ -115,7 +193,7 @@
         }
     </style>
 </head>
-<body class="bg-kutai-light text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
     <!-- NAVBAR / HEADER -->
     <header class="bg-kutai-green text-white shadow-lg sticky top-0 z-50">
@@ -251,8 +329,8 @@
     </div>
 
     <!-- KATALOG VIEW -->
-    <div id="katalog-view" class="hidden flex-grow flex-col bg-kutai-light w-full">
-        <section id="katalog" class="py-20 bg-kutai-light flex-grow">
+    <div id="katalog-view" class="paper-surface hidden flex-grow flex-col w-full">
+        <section id="katalog" class="py-20 flex-grow">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
                     <h3 class="text-3xl md:text-4xl font-serif font-bold text-slate-800">Katalog Modul Pembelajaran</h3>
@@ -308,7 +386,7 @@
     </div>
 
     <!-- KOLEKSI VIEW (UPDATED DENGAN FOTO) -->
-    <div id="koleksi-view" class="hidden flex-grow flex-col bg-kutai-light py-20 w-full">
+    <div id="koleksi-view" class="paper-surface hidden flex-grow flex-col py-20 w-full">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
                 <h3 class="collection-heading text-3xl md:text-4xl font-serif font-bold">Koleksi Unggulan Museum</h3>
@@ -361,7 +439,7 @@
     </div>
 
     <!-- KOLEKSI DETAIL VIEW -->
-    <div id="koleksi-detail-view" class="hidden flex-grow flex-col bg-white w-full">
+    <div id="koleksi-detail-view" class="paper-surface hidden flex-grow flex-col w-full">
         <div class="bg-kutai-green text-white py-4 shadow-md sticky top-20 z-40">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <button onclick="showSection('koleksi-view')" class="text-sm font-medium text-kutai-gold hover:text-white flex items-center gap-2">
@@ -375,7 +453,7 @@
     </div>
 
     <!-- TENTANG VIEW -->
-    <div id="tentang-view" class="hidden flex-grow flex-col bg-white py-20 w-full">
+    <div id="tentang-view" class="paper-surface hidden flex-grow flex-col py-20 w-full">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h3 class="text-3xl md:text-5xl font-serif font-bold text-slate-900 mb-8 text-center">Tentang Museum Mulawarman</h3>
             
@@ -401,7 +479,7 @@
     </div>
 
     <!-- COURSE LESSON VIEW -->
-    <div id="course-view" class="hidden flex-grow flex flex-col lg:flex-row bg-white relative w-full">
+    <div id="course-view" class="paper-surface hidden flex-grow flex flex-col lg:flex-row relative w-full">
         <aside class="w-full lg:w-80 bg-slate-50 border-r border-slate-200 flex flex-col h-auto lg:h-[calc(100vh-5rem)] lg:sticky lg:top-20 z-10 custom-scrollbar overflow-y-auto shrink-0">
             <div class="p-6 border-b border-slate-200 bg-white">
                 <button onclick="backToHome()" class="text-sm font-semibold text-kutai-green hover:text-emerald-600 flex items-center gap-2 mb-4 bg-emerald-50 px-3 py-1.5 rounded-lg w-fit">
@@ -442,7 +520,7 @@
             </div>
         </aside>
 
-        <article class="flex-grow w-full bg-white">
+        <article class="flex-grow w-full">
             <div class="max-w-4xl mx-auto p-6 sm:p-10 lg:p-14 fade-in" id="course-content-container">
                 <div class="mb-8">
                     <span id="course-chapter-badge" class="inline-block py-1 px-3 rounded-md bg-amber-100 text-amber-800 text-xs font-bold tracking-wide uppercase mb-4">I. Jejak Awal & Pendirian</span>
@@ -504,12 +582,14 @@
             'tentang-view': document.getElementById('tentang-view'),
             'course-view': document.getElementById('course-view')
         };
+        const viewOrder = ['home-view', 'katalog-view', 'course-view', 'koleksi-view', 'koleksi-detail-view', 'tentang-view'];
 
         const sidebarTitle = document.getElementById('sidebar-course-title');
         const contentTitle = document.getElementById('content-course-title');
         const chapterBadge = document.getElementById('course-chapter-badge');
         const contentBody = document.getElementById('course-content-body');
         const koleksiDetailContent = document.getElementById('koleksi-detail-content');
+        let activeViewId = null;
         
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -810,16 +890,26 @@
         }
 
         function showSection(viewId) {
+            const target = views[viewId];
+            const shouldAnimate = target && activeViewId !== null && activeViewId !== viewId;
             Object.values(views).forEach(view => {
                 if (view) {
                     view.classList.add('hidden');
                     view.classList.remove('flex');
                 }
             });
-            const target = views[viewId];
             if (target) {
                 target.classList.remove('hidden');
                 target.classList.add('flex');
+                if (shouldAnimate) {
+                    const slideClass = viewOrder.indexOf(viewId) > viewOrder.indexOf(activeViewId)
+                        ? 'section-enter-from-right'
+                        : 'section-enter-from-left';
+                    target.classList.remove('section-enter-from-right', 'section-enter-from-left');
+                    void target.offsetWidth;
+                    target.classList.add(slideClass);
+                }
+                activeViewId = viewId;
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
@@ -892,6 +982,9 @@
             contentTitle.textContent = lesson.title;
             chapterBadge.textContent = lesson.badge;
             contentBody.innerHTML = lesson.content;
+            contentBody.classList.remove('lesson-enter');
+            void contentBody.offsetWidth;
+            contentBody.classList.add('lesson-enter');
 
             for (let i = 1; i <= totalLessons; i++) {
                 const btn = document.getElementById('btn-lesson-' + i);
