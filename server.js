@@ -271,7 +271,7 @@ function servePublicFile(request, response, pathname) {
 }
 
 const port = Number(process.env.PORT || 3000);
-const host = process.env.HOST || '127.0.0.1';
+const host = process.env.HOST || '0.0.0.0';
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error('PORT harus berupa angka antara 1 dan 65535.');
 }
@@ -299,5 +299,5 @@ const server = http.createServer((request, response) => {
 });
 
 server.listen(port, host, () => {
-    console.log(`Museum Mulawarman berjalan di http://${host}:${port}`);
+    console.log(`Museum Mulawarman berjalan di http://localhost:${port} (bind ${host})`);
 });

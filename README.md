@@ -13,6 +13,6 @@ $env:AI_API_KEY = 'api-key-anda'
 npm start
 ```
 
-Buka `http://127.0.0.1:3000`. Endpoint harus berupa URL lengkap ke endpoint chat completions. Untuk endpoint lokal, `AI_API_KEY` dapat dikosongkan. Jangan menyimpan atau mengirim API key di `index.html`, repositori, maupun browser.
+Buka `http://localhost:3000` di komputer yang menjalankan server. Untuk mengakses dari perangkat lain, gunakan alamat IP lokal komputer server, misalnya `http://192.168.1.10:3000`. Endpoint harus berupa URL lengkap ke endpoint chat completions. Untuk endpoint lokal, `AI_API_KEY` dapat dikosongkan. Jangan menyimpan atau mengirim API key di `index.html`, repositori, maupun browser.
 
 Server membatasi ukuran pesan dan jumlah permintaan per alamat IP. Bila kredensial atau endpoint belum dikonfigurasi, widget akan menampilkan pesan kesalahan.
