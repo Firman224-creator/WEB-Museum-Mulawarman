@@ -173,12 +173,53 @@
             outline: 3px solid #fef3c7;
             outline-offset: 3px;
         }
+        .royal-catalog .catalog-heading {
+            color: #064e3b;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        .royal-catalog .catalog-card {
+            position: relative;
+            border: 1px solid #b68b3c;
+            border-radius: 0.9rem;
+            background: linear-gradient(145deg, #fffaf0, #f3e8d0);
+            box-shadow: inset 0 0 0 4px rgba(182, 139, 60, 0.08), 0 8px 20px rgba(49, 37, 17, 0.12);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .royal-catalog .catalog-card::before {
+            position: absolute;
+            inset: 0 0 auto;
+            height: 5px;
+            background: linear-gradient(90deg, #064e3b 0 35%, #d4af57 35% 65%, #064e3b 65%);
+            content: "";
+        }
+        .royal-catalog .catalog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: inset 0 0 0 4px rgba(182, 139, 60, 0.12), 0 14px 26px rgba(49, 37, 17, 0.18);
+        }
+        .royal-catalog .catalog-card-title { color: #064e3b; }
+        .royal-catalog .catalog-card-description { color: #66573d; }
+        .royal-catalog .catalog-card-button {
+            border: 1px solid #b68b3c;
+            background: linear-gradient(135deg, #064e3b, #043b2d);
+            color: #fff8e7;
+            box-shadow: 0 3px 8px rgba(6, 78, 59, 0.18);
+        }
+        .royal-catalog .catalog-card-button:hover {
+            background: linear-gradient(135deg, #d4af57, #f3d982);
+            color: #064e3b;
+        }
+        .royal-catalog .catalog-card-button:focus-visible {
+            outline: 3px solid #b68b3c;
+            outline-offset: 3px;
+        }
         @media (prefers-reduced-motion: reduce) {
             .home-animations-active .home-reveal {
                 animation-duration: 0.01ms;
                 animation-delay: 0s !important;
             }
             #home-view .home-royal-button { transition: none; }
+            .royal-catalog .catalog-card { transition: none; }
+            .royal-catalog .catalog-card:hover { transform: none; }
         }
         html { scroll-behavior: smooth; }
         .collection-heading {
@@ -190,6 +231,38 @@
             border-left: 5px solid #fbbf24;
             border-radius: 0.75rem;
             box-shadow: 0 8px 24px rgba(6, 78, 59, 0.08);
+        }
+        .quiz-panel {
+            width: 100%;
+            padding: clamp(1rem, 3vw, 2rem);
+            border: 1px solid rgba(180, 130, 50, 0.3);
+            border-radius: 1.25rem;
+            background:
+                radial-gradient(circle at top right, rgba(251, 191, 36, 0.1), transparent 34%),
+                linear-gradient(145deg, #fffdf8, #f7efdf);
+            box-shadow: 0 12px 30px rgba(86, 63, 31, 0.08);
+        }
+        .quiz-question {
+            border: 1px solid rgba(180, 130, 50, 0.24);
+            background: rgba(255, 255, 255, 0.84);
+            box-shadow: 0 3px 10px rgba(86, 63, 31, 0.045);
+        }
+        .quiz-answer {
+            min-width: 6rem;
+            justify-content: center;
+            border-color: #e7dcc8;
+            background: #fffdf8;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .quiz-answer:hover,
+        .quiz-answer:focus-within {
+            border-color: #b68b36;
+            background: #fff9e9;
+            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.16);
+        }
+        @media (max-width: 639px) {
+            .quiz-panel { border-radius: 1rem; }
+            .quiz-answer { flex: 1 1 6rem; }
         }
     </style>
 </head>
@@ -214,7 +287,7 @@
                     <nav class="flex space-x-2 lg:space-x-6 font-medium text-sm lg:text-base">
                         <a href="#" data-nav-key="home" onclick="showSection('home-view'); return false;" class="rounded-md border border-kutai-gold px-3 py-1 text-slate-200 transition-colors hover:bg-kutai-gold/10 hover:text-kutai-gold">Beranda</a>
                         <a href="#" data-nav-key="katalog" onclick="showSection('katalog-view'); return false;" class="rounded-md border border-kutai-gold px-3 py-1 text-slate-200 transition-colors hover:bg-kutai-gold/10 hover:text-kutai-gold">Katalog Modul</a>
-                        <button type="button" data-nav-key="quiz" onclick="startCourse('Sejarah Kesultanan Kutai Kartanegara', 'sejarah'); loadLesson(4);" class="text-slate-200 hover:text-kutai-gold border border-kutai-gold rounded-md px-3 py-1 transition-colors whitespace-nowrap">Uji Pemahaman</button>
+                        <button type="button" data-nav-key="quiz" onclick="showSection('quiz-selection-view');" class="text-slate-200 hover:text-kutai-gold border border-kutai-gold rounded-md px-3 py-1 transition-colors whitespace-nowrap">Uji Kemampuan</button>
                         <a href="#" data-nav-key="koleksi" onclick="showSection('koleksi-view'); return false;" class="rounded-md border border-kutai-gold px-3 py-1 text-slate-200 transition-colors hover:bg-kutai-gold/10 hover:text-kutai-gold">Koleksi</a>
                         <a href="#" data-nav-key="tentang" onclick="showSection('tentang-view'); return false;" class="rounded-md border border-kutai-gold px-3 py-1 text-slate-200 transition-colors hover:bg-kutai-gold/10 hover:text-kutai-gold">Tentang Museum</a>
                     </nav>
@@ -239,7 +312,7 @@
             <div class="px-4 pt-4 pb-6 space-y-3">
                 <a href="#" data-nav-key="home" onclick="showSection('home-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg border border-kutai-gold font-semibold text-slate-200">Beranda</a>
                 <a href="#" data-nav-key="katalog" onclick="showSection('katalog-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg border border-kutai-gold font-medium text-slate-200">Katalog Modul</a>
-                <button type="button" data-nav-key="quiz" onclick="startCourse('Sejarah Kesultanan Kutai Kartanegara', 'sejarah'); loadLesson(4); closeMobileMenu();" class="block w-full text-left px-4 py-3 rounded-lg border border-kutai-gold font-medium text-slate-200">Uji Pemahaman</button>
+                <button type="button" data-nav-key="quiz" onclick="showSection('quiz-selection-view'); closeMobileMenu();" class="block w-full text-left px-4 py-3 rounded-lg border border-kutai-gold font-medium text-slate-200">Uji Kemampuan</button>
                 <a href="#" data-nav-key="koleksi" onclick="showSection('koleksi-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg border border-kutai-gold font-medium text-slate-200">Koleksi</a>
                 <a href="#" data-nav-key="tentang" onclick="showSection('tentang-view'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-lg border border-kutai-gold font-medium text-slate-200">Tentang Museum</a>
                 <div class="pt-4 border-t border-emerald-800/50" id="auth-container-mobile">
@@ -314,7 +387,7 @@
                     <a href="#" onclick="showSection('katalog-view'); return false;" class="home-reveal home-action home-royal-button inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold rounded-lg transition-all">
                         Lihat Katalog Modul
                     </a>
-                    <button type="button" onclick="startCourse('Sejarah Kesultanan Kutai Kartanegara', 'sejarah'); loadLesson(4);" class="home-reveal home-action home-royal-button inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold rounded-lg transition-all">
+                    <button type="button" onclick="showSection('quiz-selection-view');" class="home-reveal home-action home-royal-button inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold rounded-lg transition-all">
                         Uji Kemampuan
                     </button>
                     <a href="#" onclick="showSection('koleksi-view'); return false;" class="home-reveal home-action home-royal-button inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold rounded-lg transition-all">
@@ -330,56 +403,87 @@
 
     <!-- KATALOG VIEW -->
     <div id="katalog-view" class="paper-surface hidden flex-grow flex-col w-full">
-        <section id="katalog" class="py-20 flex-grow">
+        <section id="katalog" class="royal-catalog py-20 flex-grow">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
-                    <h3 class="text-3xl md:text-4xl font-serif font-bold text-slate-800">Katalog Modul Pembelajaran</h3>
+                    <h3 class="catalog-heading text-3xl md:text-4xl font-serif font-bold">Katalog Modul Pembelajaran</h3>
                     <div class="w-24 h-1.5 bg-kutai-gold mx-auto mt-6 rounded-full"></div>
                     <p class="mt-6 text-slate-600 max-w-2xl mx-auto text-lg">Pilih modul tematik di bawah ini untuk memulai pembelajaran sejarah dan koleksi pusaka museum.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <!-- Course 1 -->
-                    <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all overflow-hidden border border-slate-200 flex flex-col">
-                        <div class="h-48 bg-slate-100 border-b border-slate-200 flex flex-col items-center justify-center p-0">
-                            <img src="WhatsApp Image 2026-11-11 at 10.41.31.jpeg" alt="Sejarah Kesultanan" class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-8 flex-grow flex flex-col">
-                            <h4 class="text-xl font-bold text-slate-800 mb-3 font-serif">Sejarah Kesultanan Kutai Kartanegara</h4>
-                            <p class="text-slate-600 text-sm mb-8 flex-grow leading-relaxed">Menelusuri jejak awal kerajaan tertua di nusantara hingga masa kejayaan Kesultanan Islam.</p>
-                            <button onclick="startCourse('Sejarah Kesultanan Kutai Kartanegara', 'sejarah')" class="w-full py-3 bg-slate-100 text-kutai-green font-semibold rounded-xl hover:bg-kutai-green hover:text-white transition-all">
+                    <div class="catalog-card overflow-hidden flex flex-col">
+                        <div class="p-8 pt-9 flex-grow flex flex-col">
+                            <h4 class="catalog-card-title text-xl font-bold mb-3 font-serif">Sejarah Kesultanan Kutai Kartanegara</h4>
+                            <p class="catalog-card-description text-sm mb-8 flex-grow leading-relaxed">Menelusuri jejak awal kerajaan tertua di nusantara hingga masa kejayaan Kesultanan Islam.</p>
+                            <button onclick="startCourse('Sejarah Kesultanan Kutai Kartanegara', 'sejarah')" class="catalog-card-button w-full py-3 font-semibold rounded-lg transition-all">
                                 Mulai Belajar
                             </button>
                         </div>
                     </div>
 
                     <!-- Course 2 -->
-                    <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all overflow-hidden border border-slate-200 flex flex-col">
-                        <div class="h-48 bg-slate-100 border-b border-slate-200 flex flex-col items-center justify-center p-0">
-                            <img src="ruang-kramik.jpeg" alt="Koleksi Benda Pusaka & Keramik" class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-8 flex-grow flex flex-col">
-                            <h4 class="text-xl font-bold text-slate-800 mb-3 font-serif">Koleksi Benda Pusaka & Keramik</h4>
-                            <p class="text-slate-600 text-sm mb-8 flex-grow leading-relaxed">Mempelajari mahakarya pusaka kerajaan, guci Tiongkok kuno, dan simbol-simbol kerajaan.</p>
-                            <button onclick="startCourse('Koleksi Benda Pusaka & Keramik', 'artefak')" class="w-full py-3 bg-slate-100 text-kutai-green font-semibold rounded-xl hover:bg-kutai-green hover:text-white transition-all">
+                    <div class="catalog-card overflow-hidden flex flex-col">
+                        <div class="p-8 pt-9 flex-grow flex flex-col">
+                            <h4 class="catalog-card-title text-xl font-bold mb-3 font-serif">Koleksi Benda Pusaka & Keramik</h4>
+                            <p class="catalog-card-description text-sm mb-8 flex-grow leading-relaxed">Mempelajari mahakarya pusaka kerajaan, guci Tiongkok kuno, dan simbol-simbol kerajaan.</p>
+                            <button onclick="startCourse('Koleksi Benda Pusaka & Keramik', 'artefak')" class="catalog-card-button w-full py-3 font-semibold rounded-lg transition-all">
                                 Mulai Belajar
                             </button>
                         </div>
                     </div>
 
                     <!-- Course 3 -->
-                    <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all overflow-hidden border border-slate-200 flex flex-col">
-                        <div class="h-48 bg-slate-100 border-b border-slate-200 flex flex-col items-center justify-center p-0">
-                            <img src="WhatsApp Image 2026-11-11 at 10.41.32.jpeg" alt="Arsitektur Keraton" class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-8 flex-grow flex flex-col">
-                            <h4 class="text-xl font-bold text-slate-800 mb-3 font-serif">Arsitektur Keraton & Museum</h4>
-                            <p class="text-slate-600 text-sm mb-8 flex-grow leading-relaxed">Mengenal gaya bangunan Art-Deco peninggalan kolonial HBM dan tata ruang istana.</p>
-                            <button onclick="startCourse('Arsitektur Keraton Kutai', 'arsitektur')" class="w-full py-3 bg-slate-100 text-kutai-green font-semibold rounded-xl hover:bg-kutai-green hover:text-white transition-all">
+                    <div class="catalog-card overflow-hidden flex flex-col">
+                        <div class="p-8 pt-9 flex-grow flex flex-col">
+                            <h4 class="catalog-card-title text-xl font-bold mb-3 font-serif">Arsitektur Keraton & Museum</h4>
+                            <p class="catalog-card-description text-sm mb-8 flex-grow leading-relaxed">Mengenal gaya bangunan Art-Deco peninggalan kolonial HBM dan tata ruang istana.</p>
+                            <button onclick="startCourse('Arsitektur Keraton Kutai', 'arsitektur')" class="catalog-card-button w-full py-3 font-semibold rounded-lg transition-all">
                                 Mulai Belajar
                             </button>
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- QUIZ SELECTION VIEW -->
+    <div id="quiz-selection-view" class="paper-surface hidden flex-grow flex-col w-full">
+        <section class="royal-catalog py-20 flex-grow">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h3 class="catalog-heading text-3xl md:text-4xl font-serif font-bold">Pilih Uji Kemampuan</h3>
+                    <div class="w-24 h-1.5 bg-kutai-gold mx-auto mt-6 rounded-full"></div>
+                    <p class="mt-6 text-slate-600 max-w-2xl mx-auto text-lg">Pilih salah satu dari tiga uji kemampuan sesuai modul pembelajaran yang ingin Anda kerjakan.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="catalog-card overflow-hidden flex flex-col">
+                        <div class="p-8 pt-9 flex-grow flex flex-col">
+                            <h4 class="catalog-card-title text-xl font-bold mb-3 font-serif">Sejarah Kesultanan Kutai Kartanegara</h4>
+                            <p class="catalog-card-description text-sm mb-8 flex-grow leading-relaxed">Uji pemahaman tentang asal-usul kerajaan, penyatuan wilayah, perkembangan kesultanan, dan warisan budayanya.</p>
+                            <button type="button" onclick="startCourseQuiz('Sejarah Kesultanan Kutai Kartanegara', 'sejarah')" class="catalog-card-button w-full py-3 font-semibold rounded-lg transition-all">Mulai Uji Kemampuan</button>
+                        </div>
+                    </div>
+                    <div class="catalog-card overflow-hidden flex flex-col">
+                        <div class="p-8 pt-9 flex-grow flex flex-col">
+                            <h4 class="catalog-card-title text-xl font-bold mb-3 font-serif">Koleksi Benda Pusaka & Keramik</h4>
+                            <p class="catalog-card-description text-sm mb-8 flex-grow leading-relaxed">Uji pemahaman tentang pusaka kesultanan, makna simbol, koleksi keramik, dan pelestarian artefak.</p>
+                            <button type="button" onclick="startCourseQuiz('Koleksi Benda Pusaka & Keramik', 'artefak')" class="catalog-card-button w-full py-3 font-semibold rounded-lg transition-all">Mulai Uji Kemampuan</button>
+                        </div>
+                    </div>
+                    <div class="catalog-card overflow-hidden flex flex-col">
+                        <div class="p-8 pt-9 flex-grow flex flex-col">
+                            <h4 class="catalog-card-title text-xl font-bold mb-3 font-serif">Arsitektur Keraton & Museum</h4>
+                            <p class="catalog-card-description text-sm mb-8 flex-grow leading-relaxed">Uji pemahaman tentang sejarah pembangunan keraton, gaya arsitektur, tata ruang, dan alih fungsinya.</p>
+                            <button type="button" onclick="startCourseQuiz('Arsitektur Keraton Kutai', 'arsitektur')" class="catalog-card-button w-full py-3 font-semibold rounded-lg transition-all">Mulai Uji Kemampuan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-10">
+                    <button type="button" onclick="showSection('katalog-view')" class="text-kutai-green font-semibold hover:text-emerald-800 underline underline-offset-4">Kembali ke Katalog Modul</button>
                 </div>
             </div>
         </section>
@@ -393,7 +497,7 @@
                 <div class="w-24 h-1.5 bg-kutai-gold mx-auto mt-6 rounded-full"></div>
                 <p class="mt-6 text-slate-600 max-w-2xl mx-auto text-lg">Pilih salah satu koleksi di bawah ini untuk menelaah artikel sejarah lengkapnya.</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
                 <!-- Singgasana -->
                 <div onclick="showKoleksiDetail('singgasana')" role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showKoleksiDetail('singgasana'); }" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200 cursor-pointer hover:shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-kutai-gold">
                     <div class="h-48 bg-slate-100 border-b border-slate-200 flex flex-col items-center justify-center p-0">
@@ -404,23 +508,53 @@
                         <p class="text-sm text-slate-600">Tempat duduk kebesaran berlapis kain kuning lambang keagungan.</p>
                     </div>
                 </div>
+                <!-- Lembuswana -->
+                <div onclick="showKoleksiDetail('lembuswana')" role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showKoleksiDetail('lembuswana'); }" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200 cursor-pointer hover:shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-kutai-gold">
+                    <div class="h-48 bg-slate-100 border-b border-slate-200 flex flex-col items-center justify-center p-0">
+                        <img src="Hewan_Mitologi.jpeg" alt="Patung Lembuswana di Museum Mulawarman" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-slate-800 mb-2">Lembuswana</h4>
+                        <p class="text-sm text-slate-600">Makhluk mitologis yang menjadi lambang kebesaran dan identitas Kesultanan Kutai.</p>
+                    </div>
+                </div>
+                <!-- Mahkota Ketopong -->
+                <div onclick="showKoleksiDetail('ketopong')" role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showKoleksiDetail('ketopong'); }" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200 cursor-pointer hover:shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-kutai-gold">
+                    <div class="h-48 bg-slate-100 border-b border-slate-200 flex flex-col items-center justify-center p-0">
+                        <img src="Mahkota_Ketopong.jpeg" alt="Mahkota Ketopong Kesultanan Kutai" class="w-full h-full object-cover object-left">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-slate-800 mb-2">Mahkota Ketopong</h4>
+                        <p class="text-sm text-slate-600">Mahkota kebesaran Sultan yang menyimpan nilai sejarah dan simbol kewibawaan.</p>
+                    </div>
+                </div>
+                <!-- Benda Pusaka -->
+                <div onclick="showKoleksiDetail('pusaka')" role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showKoleksiDetail('pusaka'); }" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200 cursor-pointer hover:shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-kutai-gold">
+                    <div class="h-48 bg-slate-100 border-b border-slate-200 flex flex-col items-center justify-center p-0">
+                        <img src="Benda_Pusaka.png" alt="Benda Pusaka" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-slate-800 mb-2">Benda Pusaka</h4>
+                        <p class="text-sm text-slate-600">Warisan bersejarah yang menyimpan nilai budaya dan kisah masa lalu.</p>
+                    </div>
+                </div>
                 <!-- Keramik -->
                 <div onclick="showKoleksiDetail('keramik')" role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showKoleksiDetail('keramik'); }" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200 cursor-pointer hover:shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-kutai-gold">
                     <div class="h-48 bg-slate-100 border-b border-slate-200 flex flex-col items-center justify-center p-0">
-                        <img src="keramik-tiongkok.jpeg" alt="Keramik Tiongkok" class="w-full h-full object-cover">
+                        <img src="keramik-tiongkok.jpeg" alt="Koleksi Keramik" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6">
-                        <h4 class="font-bold text-lg text-slate-800 mb-2">Keramik Tiongkok</h4>
-                        <p class="text-sm text-slate-600">Guci antik peninggalan Dinasti Ming dan Qing.</p>
+                        <h4 class="font-bold text-lg text-slate-800 mb-2">Koleksi Keramik</h4>
+                        <p class="text-sm text-slate-600">Guci antik peninggalan dinasti pada zaman dulu.</p>
                     </div>
                 </div>
                 <!-- Meriam -->
                 <div onclick="showKoleksiDetail('meriam')" role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showKoleksiDetail('meriam'); }" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200 cursor-pointer hover:shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-kutai-gold">
                     <div class="h-48 bg-slate-100 border-b border-slate-200 flex flex-col items-center justify-center p-0">
-                         <img src="meriam-kuno.jpeg" alt="Meriam Kuno" class="w-full h-full object-cover">
+                         <img src="Ruang_Senjata.png" alt="Koleksi Senjata" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6">
-                        <h4 class="font-bold text-lg text-slate-800 mb-2">Meriam Kuno</h4>
+                        <h4 class="font-bold text-lg text-slate-800 mb-2">Koleksi Senjata</h4>
                         <p class="text-sm text-slate-600">Meriam pertahanan benteng kesultanan masa lampau.</p>
                     </div>
                 </div>
@@ -433,6 +567,42 @@
                         <h4 class="font-bold text-lg text-slate-800 mb-2">Prasasti Yupa</h4>
                         <p class="text-sm text-slate-600">Bukti tertulis aksara Pallawa tertua di nusantara.</p>
                     </div>
+                </div>
+                <!-- Topeng -->
+                <div onclick="showKoleksiDetail('topeng')" role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showKoleksiDetail('topeng'); }" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200 cursor-pointer hover:shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-kutai-gold">
+                    <div class="h-48 bg-slate-100 border-b border-slate-200 flex flex-col items-center justify-center p-0">
+                        <img src="Ruang_Topeng.png" alt="Koleksi Topeng" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-slate-800 mb-2">Koleksi Topeng</h4>
+                        <p class="text-sm text-slate-600">Topeng tradisional yang merepresentasikan nilai seni dan budaya Kalimantan.</p>
+                    </div>
+                </div>
+                <!-- Alat Tenun -->
+                <div onclick="showKoleksiDetail('tenun')" role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showKoleksiDetail('tenun'); }" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200 cursor-pointer hover:shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-kutai-gold">
+                    <div class="h-48 bg-slate-100 border-b border-slate-200 flex flex-col items-center justify-center p-0">
+                        <img src="Alat_Tenun.png" alt="Alat Tenun Tradisional" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-slate-800 mb-2">Alat Tenun</h4>
+                        <p class="text-sm text-slate-600">Peralatan tradisional untuk menghasilkan kain bermotif dan bernilai budaya.</p>
+                    </div>
+                </div>
+                <!-- Gamelan -->
+                <div onclick="showKoleksiDetail('gamelan')" role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showKoleksiDetail('gamelan'); }" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200 cursor-pointer hover:shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-kutai-gold">
+                    <div class="h-48 bg-slate-100 border-b border-slate-200 flex flex-col items-center justify-center p-0">
+                        <img src="Alat_Musik_Gamelan.png" alt="Alat Musik Gamelan" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-slate-800 mb-2">Alat Musik Gamelan</h4>
+                        <p class="text-sm text-slate-600">Ansambel musik tradisional dengan bunyi yang berpadu harmonis.</p>
+                    </div>
+                </div>
+                <div aria-label="Koleksi segera" class="min-h-[18rem] flex items-center justify-center rounded-2xl border border-dashed border-kutai-gold bg-white shadow-sm">
+                    <span class="rounded-full border border-kutai-gold/60 bg-amber-50 px-6 py-3 font-serif text-xl font-bold text-kutai-green">Segera</span>
+                </div>
+                <div aria-label="Koleksi segera" class="min-h-[18rem] flex items-center justify-center rounded-2xl border border-dashed border-kutai-gold bg-white shadow-sm">
+                    <span class="rounded-full border border-kutai-gold/60 bg-amber-50 px-6 py-3 font-serif text-xl font-bold text-kutai-green">Segera</span>
                 </div>
             </div>
         </div>
@@ -462,8 +632,17 @@
             </div>
 
             <div class="prose prose-lg max-w-none text-slate-600 text-justify mb-16 space-y-6 [&>p]:indent-8">
-                <p>Museum Mulawarman berlokasi di Tenggarong, Kabupaten Kutai Kartanegara, Kalimantan Timur. Kompleks megah ini dulunya merupakan istana resmi Kesultanan Kutai Kartanegara ing Martadipura yang dibangun pada dekade 1930-an oleh perusahaan arsitek Belanda HBM.</p>
-                <p>Setelah penggabungan wilayah ke dalam Republik Indonesia, bangunan ini diresmikan sebagai museum pada tahun 1971. Misi utamanya adalah merawat, mengkonservasi, dan menyajikan kekayaan sejarah kesultanan serta kebudayaan masyarakat Dayak pedalaman Mahakam.</p>
+                <p>Museum Mulawarman berlokasi di Tenggarong, Kabupaten Kutai Kartanegara, Kalimantan Timur. Bangunan utamanya dahulu merupakan istana resmi Kesultanan Kutai Kartanegara ing Martadipura, yang dibangun pada dekade 1930-an dengan keterlibatan Hollandsche Beton Maatschappij (HBM). Setelah kompleks keraton diserahkan kepada pemerintah, bangunan ini diresmikan sebagai museum pada tahun 1971.</p>
+                <p>Perubahan fungsi dari keraton menjadi museum menjadikan bangunan ini bukan hanya tempat untuk melihat benda bersejarah, tetapi juga bagian dari warisan yang diceritakan kepada masyarakat. Arsitektur, tata ruang, dan perjalanan bangunannya membantu pengunjung membayangkan kehidupan istana serta perubahan yang berlangsung di Kutai dari masa ke masa.</p>
+                <p>Museum Mulawarman merawat dan menyajikan kekayaan sejarah Kesultanan Kutai Kartanegara serta kebudayaan masyarakat di kawasan Mahakam. Koleksinya mencakup benda pusaka dan perlengkapan kebesaran, keramik, prasasti, senjata, serta berbagai benda seni dan budaya. Setiap koleksi memiliki konteks dan kisahnya sendiri—mulai dari kehidupan kerajaan dan tradisi adat hingga hubungan perdagangan dan pertemuan budaya.</p>
+                <p>Kunjungan ke museum dapat menjadi kesempatan untuk belajar dengan cara yang lebih dekat dan nyata. Pengunjung dapat mengamati bentuk serta bahan koleksi, membaca informasi sejarah, dan memahami mengapa benda-benda tersebut penting untuk dijaga. Museum juga mengajak kita menghargai keterampilan para pembuatnya dan peran masyarakat dalam mewariskan pengetahuan budaya kepada generasi berikutnya.</p>
+                <p>Sebagai ruang edukasi dan pelestarian, Museum Mulawarman menghubungkan peninggalan masa lalu dengan kehidupan masa kini. Dengan mengenal sejarah dan budaya daerah, kita dapat menumbuhkan rasa ingin tahu, menghargai keberagaman, serta ikut menjaga warisan budaya agar tetap dikenal pada masa mendatang.</p>
+            </div>
+
+            <div class="mb-16 rounded-2xl border border-kutai-gold/60 bg-gradient-to-br from-amber-50 to-white p-8 text-center shadow-sm sm:p-10">
+                <h4 class="mb-4 font-serif text-2xl font-bold text-kutai-green">Mari Berkunjung ke Museum Mulawarman</h4>
+                <p class="mx-auto mb-6 max-w-2xl leading-relaxed text-slate-600">Kami mengajak Anda, keluarga, dan sahabat untuk datang langsung ke Museum Mulawarman di Tenggarong. Luangkan waktu untuk menjelajahi koleksi, mengenal kisah Kesultanan Kutai, dan merasakan kedekatan dengan warisan sejarah serta budaya Kalimantan Timur.</p>
+                <p class="font-serif text-lg font-semibold text-slate-800">Terima kasih telah berkunjung dan ikut menghargai serta melestarikan warisan budaya kita.</p>
             </div>
 
             <!-- QR Code Section -->
@@ -513,7 +692,7 @@
                     <li class="pt-2 mt-2 border-t border-slate-200">
                         <button onclick="loadLesson(4)" id="btn-lesson-4" class="w-full text-left px-4 py-3 rounded-xl text-slate-600 hover:bg-white hover:text-kutai-gold font-medium flex items-center gap-3 border border-transparent">
                             <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs">IV</span>
-                            Uji Pemahaman (10 Soal)
+                            Uji Kemampuan (10 Soal)
                         </button>
                     </li>
                 </ul>
@@ -577,12 +756,13 @@
         const views = {
             'home-view': document.getElementById('home-view'),
             'katalog-view': document.getElementById('katalog-view'),
+            'quiz-selection-view': document.getElementById('quiz-selection-view'),
             'koleksi-view': document.getElementById('koleksi-view'),
             'koleksi-detail-view': document.getElementById('koleksi-detail-view'),
             'tentang-view': document.getElementById('tentang-view'),
             'course-view': document.getElementById('course-view')
         };
-        const viewOrder = ['home-view', 'katalog-view', 'course-view', 'koleksi-view', 'koleksi-detail-view', 'tentang-view'];
+        const viewOrder = ['home-view', 'katalog-view', 'quiz-selection-view', 'course-view', 'koleksi-view', 'koleksi-detail-view', 'tentang-view'];
 
         const sidebarTitle = document.getElementById('sidebar-course-title');
         const contentTitle = document.getElementById('content-course-title');
@@ -617,40 +797,40 @@
 
         const quizQuestionsData = {
             'sejarah': [
-                { q: "Keraton Kesultanan Kutai Kartanegara kini difungsikan sebagai Museum Mulawarman.", ans: "ya" },
-                { q: "Kerajaan Kutai Martadipura didirikan pertama kali di Balikpapan.", ans: "tidak" },
-                { q: "Penyatuan wilayah terjadi pada abad ke-17 di bawah Aji Pangeran Sinum Panji Mendapa.", ans: "ya" },
-                { q: "Kutai Kartanegara sudah berbentuk Kesultanan Islam sejak pertama kali berdiri.", ans: "tidak" },
-                { q: "Tuan Tunggang Parangan adalah ulama yang menyebarkan ajaran Islam di Kutai.", ans: "ya" },
-                { q: "Kesultanan menguasai jalur perdagangan strategis di sepanjang Sungai Mahakam.", ans: "ya" },
-                { q: "Sultan A.M. Parikesit adalah pendiri awal Kerajaan Kutai Martadipura.", ans: "tidak" },
-                { q: "Prasasti Yupa berasal dari abad ke-4 masehi.", ans: "ya" },
-                { q: "Penyatuan wilayah melahirkan nama Kutai Kartanegara ing Martadipura.", ans: "ya" },
-                { q: "Pengaruh akulturasi budaya asing sama sekali tidak ada di Kerajaan Kutai.", ans: "tidak" }
+                { q: "Keraton Kesultanan Kutai Kartanegara kini difungsikan sebagai Museum Mulawarman.", ans: "ya", explanation: "Setelah diserahkan kepada pemerintah, kompleks keraton dialihfungsikan sebagai Museum Mulawarman untuk melestarikan sejarah dan budaya." },
+                { q: "Kerajaan Kutai Martadipura didirikan pertama kali di Balikpapan.", ans: "tidak", explanation: "Kutai Martadipura berada di wilayah pedalaman Muara Kaman, sedangkan Kutai Kartanegara bermula di Tepian Batu (Kutai Lama)." },
+                { q: "Penyatuan wilayah terjadi pada abad ke-17 di bawah Aji Pangeran Sinum Panji Mendapa.", ans: "ya", explanation: "Materi menyebut unifikasi wilayah mencapai puncaknya pada abad ke-17 di bawah pemerintahan Aji Pangeran Sinum Panji Mendapa." },
+                { q: "Kutai Kartanegara sudah berbentuk Kesultanan Islam sejak pertama kali berdiri.", ans: "tidak", explanation: "Kutai Kartanegara mengalami perubahan dari kerajaan menjadi kesultanan Islam; bentuk kesultanan bukan bentuk awalnya." },
+                { q: "Tuan Tunggang Parangan adalah ulama yang menyebarkan ajaran Islam di Kutai.", ans: "ya", explanation: "Tuan Tunggang Parangan dikenal sebagai ulama yang berperan dalam penyebaran Islam di Kutai." },
+                { q: "Kesultanan menguasai jalur perdagangan strategis di sepanjang Sungai Mahakam.", ans: "ya", explanation: "Letak di Sungai Mahakam mendukung perdagangan sungai dan menjadi bagian penting dari kekuatan ekonomi kesultanan." },
+                { q: "Sultan A.M. Parikesit adalah pendiri awal Kerajaan Kutai Martadipura.", ans: "tidak", explanation: "Sultan A.M. Parikesit memerintah pada masa pembangunan keraton tahun 1930-an, bukan pendiri awal Kutai Martadipura." },
+                { q: "Prasasti Yupa berasal dari abad ke-4 masehi.", ans: "ya", explanation: "Prasasti Yupa merupakan peninggalan bertulis dari sekitar abad ke-4 Masehi dan memuat kisah Raja Mulawarman." },
+                { q: "Penyatuan wilayah melahirkan nama Kutai Kartanegara ing Martadipura.", ans: "ya", explanation: "Nama tersebut mencerminkan penyatuan Kutai Kartanegara dan Kutai Martadipura." },
+                { q: "Pengaruh akulturasi budaya asing sama sekali tidak ada di Kerajaan Kutai.", ans: "tidak", explanation: "Kutai berinteraksi dengan berbagai kelompok, termasuk Dayak, Melayu, pedagang Tiongkok, dan penyebar Islam." }
             ],
             'artefak': [
-                { q: "Benda pusaka kerajaan berfungsi sebagai simbol legitimasi kekuasaan Sultan.", ans: "ya" },
-                { q: "Museum Mulawarman menyimpan koleksi keramik kuno asal Tiongkok.", ans: "ya" },
-                { q: "Semua guci peninggalan di museum merupakan buatan pengrajin lokal Kutai.", ans: "tidak" },
-                { q: "Singgasana dan Mahkota merupakan contoh pusaka sakral kesultanan.", ans: "ya" },
-                { q: "Kalung Uncal menunjukkan adanya pengaruh tradisi peradaban masa lampau.", ans: "ya" },
-                { q: "Benda pusaka dibiarkan begitu saja oleh museum tanpa perawatan khusus.", ans: "tidak" },
-                { q: "Keramik kuno merupakan bukti eratnya jalur perdagangan masa lalu.", ans: "ya" },
-                { q: "Keris Bukit Kang dikaitkan dengan legenda asal-usul raja Kutai.", ans: "ya" },
-                { q: "Koleksi museum dilibatkan dalam upacara adat seperti Erau.", ans: "ya" },
-                { q: "Artefak keramik Tiongkok di Kutai hanya digunakan sebagai hiasan dinding biasa.", ans: "tidak" }
+                { q: "Benda pusaka kerajaan berfungsi sebagai simbol legitimasi kekuasaan Sultan.", ans: "ya", explanation: "Pusaka seperti singgasana dan mahkota menandai kewibawaan serta legitimasi Sultan." },
+                { q: "Museum Mulawarman menyimpan koleksi keramik kuno asal Tiongkok.", ans: "ya", explanation: "Koleksi museum mencakup keramik Tiongkok, termasuk benda yang masuk melalui jalur perdagangan." },
+                { q: "Semua guci peninggalan di museum merupakan buatan pengrajin lokal Kutai.", ans: "tidak", explanation: "Koleksi guci museum juga mencakup keramik dari Tiongkok, jadi tidak semuanya dibuat oleh pengrajin lokal." },
+                { q: "Singgasana dan Mahkota merupakan contoh pusaka sakral kesultanan.", ans: "ya", explanation: "Singgasana dan mahkota merupakan benda kebesaran yang memiliki nilai sakral dan simbolis bagi kesultanan." },
+                { q: "Kalung Uncal menunjukkan adanya pengaruh tradisi peradaban masa lampau.", ans: "ya", explanation: "Kalung Uncal merupakan pusaka yang menghubungkan koleksi kerajaan dengan tradisi dan peradaban terdahulu." },
+                { q: "Benda pusaka dibiarkan begitu saja oleh museum tanpa perawatan khusus.", ans: "tidak", explanation: "Museum melakukan konservasi, seperti mengendalikan suhu dan kelembapan serta membersihkan koleksi secara berkala." },
+                { q: "Keramik kuno merupakan bukti eratnya jalur perdagangan masa lalu.", ans: "ya", explanation: "Keramik dari luar wilayah menunjukkan adanya hubungan perdagangan yang menghubungkan Kutai dengan daerah lain." },
+                { q: "Keris Bukit Kang dikaitkan dengan legenda asal-usul raja Kutai.", ans: "ya", explanation: "Dalam materi koleksi, Keris Bukit Kang dikaitkan dengan legenda asal-usul raja Kutai." },
+                { q: "Koleksi museum dilibatkan dalam upacara adat seperti Erau.", ans: "ya", explanation: "Sebagian pusaka memiliki fungsi adat dan digunakan dalam upacara kebesaran seperti Erau." },
+                { q: "Artefak keramik Tiongkok di Kutai hanya digunakan sebagai hiasan dinding biasa.", ans: "tidak", explanation: "Keramik memiliki beragam fungsi, termasuk wadah penyimpanan dan perlengkapan persembahan atau upacara." }
             ],
             'arsitektur': [
-                { q: "Bangunan utama Museum dibangun pada tahun 1930-an masa Sultan A.M. Parikesit.", ans: "ya" },
-                { q: "Gedung keraton dirancang oleh Hollandsche Beton Maatschappij (HBM).", ans: "ya" },
-                { q: "Seluruh arsitektur bangunan murni mengambil konsep rumah panggung kayu biasa.", ans: "tidak" },
-                { q: "Gaya arsitektur yang mendominasi wujud luar keraton adalah Art-Deco.", ans: "ya" },
-                { q: "Pembangunan beton megah didukung oleh kemajuan ekonomi kesultanan.", ans: "ya" },
-                { q: "Tata letak ruang interior dibuat sembarangan tanpa mengikuti hirarki istana.", ans: "tidak" },
-                { q: "Sirkulasi udara dan ventilasi keraton dirancang sesuai iklim tropis.", ans: "ya" },
-                { q: "Museum Mulawarman tidak memiliki area ruang bawah.", ans: "tidak" },
-                { q: "Kompleks Makam Raja-raja Kutai berada di sekitar area kompleks istana.", ans: "ya" },
-                { q: "Sebelum struktur beton berdiri, keraton Kesultanan Kutai terbuat dari material kayu.", ans: "ya" }
+                { q: "Bangunan utama Museum dibangun pada tahun 1930-an masa Sultan A.M. Parikesit.", ans: "ya", explanation: "Keraton yang kini menjadi bangunan utama Museum Mulawarman dibangun pada dekade 1930-an saat Sultan A.M. Parikesit berkuasa." },
+                { q: "Gedung keraton dirancang oleh Hollandsche Beton Maatschappij (HBM).", ans: "ya", explanation: "Materi menyebut HBM sebagai perusahaan yang mengerjakan pembangunan keraton dengan struktur beton." },
+                { q: "Seluruh arsitektur bangunan murni mengambil konsep rumah panggung kayu biasa.", ans: "tidak", explanation: "Keraton menggunakan struktur beton dan gaya Art-Deco, dipadukan dengan tata ruang istana tradisional." },
+                { q: "Gaya arsitektur yang mendominasi wujud luar keraton adalah Art-Deco.", ans: "ya", explanation: "Tampilan luar keraton didominasi gaya Art-Deco Eropa." },
+                { q: "Pembangunan beton megah didukung oleh kemajuan ekonomi kesultanan.", ans: "ya", explanation: "Kemajuan ekonomi kesultanan menopang pembangunan keraton megah dengan struktur beton." },
+                { q: "Tata letak ruang interior dibuat sembarangan tanpa mengikuti hirarki istana.", ans: "tidak", explanation: "Ruang keraton dibagi menurut fungsi dan tingkat privasi, mengikuti tata ruang serta hirarki istana." },
+                { q: "Sirkulasi udara dan ventilasi keraton dirancang sesuai iklim tropis.", ans: "ya", explanation: "Pengaturan ventilasi dan sirkulasi udara pada keraton menyesuaikan kebutuhan iklim tropis." },
+                { q: "Museum Mulawarman tidak memiliki area ruang bawah.", ans: "tidak", explanation: "Bangunan keraton terdiri dari dua lantai, sehingga area tingkat bawah merupakan bagian dari struktur bangunan." },
+                { q: "Kompleks Makam Raja-raja Kutai berada di sekitar area kompleks istana.", ans: "ya", explanation: "Kompleks makam raja berada di sekitar kawasan istana, membentuk bagian dari lingkungan bersejarah keraton." },
+                { q: "Sebelum struktur beton berdiri, keraton Kesultanan Kutai terbuat dari material kayu.", ans: "ya", explanation: "Sebelum keraton beton dibangun, bangunan keraton sebelumnya menggunakan material kayu." }
             ]
         };
 
@@ -662,7 +842,9 @@
                     content: `
                         <p class="lead text-xl text-slate-700 font-medium">Modul ini mengeksplorasi asal-usul Kerajaan Kutai Kartanegara ing Martadipura, dari permukiman di pesisir Mahakam hingga menjadi entitas kesultanan yang disegani.</p>
                         <p>Kutai Kartanegara didirikan pada abad ke-13 di Tepian Batu (Kutai Lama). Kerajaan ini berbeda dengan Kutai Martadipura yang lebih dulu berdiri di wilayah pedalaman Muara Kaman. Perjalanan panjang penataan wilayah menyatukan keduanya menjadi kebudayaan luhur.</p>
-                        <img src="WhatsApp Image 2026-11-11 at 10.41.31.jpeg" alt="Wilayah Pesisir Mahakam Kuno" class="w-full h-48 object-cover rounded-xl my-6">
+                        <h3 class="text-2xl font-bold mt-8 mb-4 text-slate-800 font-serif border-l-4 border-kutai-gold pl-4">Dua Kerajaan dengan Pusat Berbeda</h3>
+                        <p>Kutai Martadipura berpusat di Muara Kaman, sedangkan Kutai Kartanegara bermula di Tepian Batu, yang kini dikenal sebagai Kutai Lama. Keduanya memiliki sejarah dan lokasi awal yang berbeda; karena itu, Kutai Martadipura bukan kerajaan yang didirikan di Balikpapan.</p>
+                        <p>Prasasti Yupa dari sekitar abad ke-4 Masehi menjadi bukti tertulis penting sejarah awal Kutai dan memuat kisah Raja Mulawarman. Yupa berasal dari masa yang jauh lebih awal daripada berdirinya Kutai Kartanegara pada abad ke-13.</p>
                         <h3 class="text-2xl font-bold mt-8 mb-4 text-slate-800 font-serif border-l-4 border-kutai-gold pl-4">Penggabungan & Transformasi</h3>
                         <p>Setelah berintegrasi ke dalam Wilayah Negara Kesatuan Republik Indonesia, keraton diserahkan kepada pemerintah daerah untuk difungsikan sebagai Museum Mulawarman dalam melestarikan memori kolektif bangsa.</p>
                     `
@@ -673,9 +855,11 @@
                     content: `
                         <p class="lead text-xl text-slate-700 font-medium">Kerajaan Kutai mengalami fase transisi signifikan dari Kerajaan Hindu kuno hingga menjadi Kesultanan Islam yang menguasai jalur perdagangan Sungai Mahakam.</p>
                         <p>Puncak unifikasi terjadi di abad ke-17 di bawah pemerintahan Aji Pangeran Sinum Panji Mendapa. Penyatuan wilayah ini memperluas kekuasaan hingga menutupi seluruh cekungan sungai Mahakam.</p>
-                        <img src="WhatsApp Image 2026-11-11 at 10.54.38.jpeg" alt="Lini masa dan jalur perdagangan Mahakam" class="w-full h-48 object-cover rounded-xl my-6">
-                        <h3 class="text-2xl font-bold mt-8 mb-4 text-slate-800 font-serif border-l-4 border-kutai-gold pl-4">Kejayaan Ekonomi Pesisir</h3>
-                        <p>Penguasaan atas komoditas lokal seperti hasil hutan, emas, dan perdagangan sungai menopang stabilitas kesultanan selama berabad-abad.</p>
+                    <h3 class="text-2xl font-bold mt-8 mb-4 text-slate-800 font-serif border-l-4 border-kutai-gold pl-4">Penyatuan Wilayah & Perubahan Zaman</h3>
+                    <p>Penyatuan Kutai Kartanegara dan Kutai Martadipura pada abad ke-17 di bawah Aji Pangeran Sinum Panji Mendapa melahirkan nama Kutai Kartanegara ing Martadipura. Kutai Kartanegara tidak langsung berbentuk kesultanan Islam sejak awal berdiri; perubahan menjadi kesultanan berlangsung dalam perjalanan sejarahnya.</p>
+                    <p>Sultan Aji Muhammad Parikesit merupakan tokoh dari masa yang jauh lebih kemudian. Pada masa pemerintahannya, keraton yang kini menjadi Museum Mulawarman dibangun pada dekade 1930-an. Ia bukan pendiri awal Kutai Martadipura.</p>
+                    <h3 class="text-2xl font-bold mt-8 mb-4 text-slate-800 font-serif border-l-4 border-kutai-gold pl-4">Kejayaan Ekonomi Pesisir</h3>
+                    <p>Letak strategis di sepanjang Sungai Mahakam mendukung perdagangan sungai. Perdagangan komoditas lokal, seperti hasil hutan dan emas, membantu menopang kehidupan serta kekuatan ekonomi kesultanan.</p>
                     `
                 },
                 3: {
@@ -683,18 +867,19 @@
                     badge: "III. Warisan & Akulturasi",
                     content: `
                         <p class="lead text-xl text-slate-700 font-medium">Posisi strategis Kutai menarik interaksi dari berbagai pedagang luar, menghasilkan bentuk akulturasi unik antara tradisi lokal Dayak, Melayu, Tiongkok, dan Islam.</p>
-                        <img src="museum.jpeg" alt="Akulturasi budaya Keraton Kutai" class="w-full h-48 object-cover rounded-xl my-6">
-                        <h3 class="text-2xl font-bold mt-8 mb-4 text-slate-800 font-serif border-l-4 border-kutai-gold pl-4">Integrasi Ulama & Tradisi</h3>
-                        <p>Masuknya ulama penyebar Islam seperti Tuan Tunggang Parangan mengubah landasan nilai kesultanan, yang kemudian diserap dalam tata hukum serta ritual adat kerajaan seperti upacara Erau.</p>
+                    <h3 class="text-2xl font-bold mt-8 mb-4 text-slate-800 font-serif border-l-4 border-kutai-gold pl-4">Integrasi Ulama & Tradisi</h3>
+                    <p>Ulama Tuan Tunggang Parangan dikenal berperan dalam penyebaran ajaran Islam di Kutai. Pengaruh Islam kemudian berinteraksi dengan tradisi yang telah hidup di masyarakat dan turut membentuk nilai serta tata kehidupan kesultanan.</p>
+                    <p>Interaksi budaya Kutai mencakup tradisi Dayak dan Melayu, hubungan dengan pedagang Tiongkok, serta ajaran Islam. Karena itu, tidak tepat jika dikatakan bahwa kerajaan Kutai sama sekali tidak menerima pengaruh budaya dari luar.</p>
+                    <p>Upacara adat seperti Erau memperlihatkan hubungan antara warisan budaya dan kehidupan masyarakat. Sebagian pusaka kerajaan memiliki fungsi adat dan digunakan dalam upacara kebesaran.</p>
                     `
                 },
                 4: {
-                    title: "Uji Pemahaman Sejarah Kutai",
-                    badge: "IV. Uji Pemahaman (10 Soal)",
+                    title: "Uji Kemampuan Sejarah Kutai",
+                    badge: "IV. Uji Kemampuan (10 Soal)",
                     content: `
-                        <div class="bg-white">
+                        <div class="quiz-panel">
                             <p class="lead text-lg text-slate-600 mb-8">Pilihlah Ya atau Tidak untuk 10 pernyataan evaluasi sejarah di bawah ini:</p>
-                            <form id="quiz-form" onsubmit="submitQuiz(event)" class="space-y-6">
+                            <form id="quiz-form" onsubmit="submitQuiz(event)" class="space-y-5">
                                 ${generateQuizHTML(1, "Keraton Kesultanan Kutai Kartanegara kini difungsikan sebagai Museum Mulawarman.")}
                                 ${generateQuizHTML(2, "Kerajaan Kutai Martadipura didirikan pertama kali di Balikpapan.")}
                                 ${generateQuizHTML(3, "Penyatuan wilayah terjadi pada abad ke-17 di bawah Aji Pangeran Sinum Panji Mendapa.")}
@@ -718,8 +903,9 @@
                     badge: "I. Identifikasi & Klasifikasi",
                     content: `
                         <p class="lead text-xl text-slate-700 font-medium">Artefak yang dirawat di Museum Mulawarman bukan sekadar peninggalan estetik, melainkan simbol legitimasi tahta dan nilai kehormatan adat.</p>
-                        <img src="ruang-kramik.jpeg" alt="Ruang pameran artefak" class="w-full h-48 object-cover rounded-xl my-6">
-                        <p>Koleksi pusaka mencakup Singgasana Sultan, Kalung Uncal, Pedang Kebesaran, hingga perlengkapan adat yang rutin digunakan dalam ritual kebesaran kerajaan.</p>
+                    <h3 class="text-2xl font-bold mt-8 mb-4 text-slate-800 font-serif border-l-4 border-kutai-gold pl-4">Pusaka sebagai Simbol Kesultanan</h3>
+                    <p>Koleksi pusaka mencakup Singgasana Sultan, mahkota, Kalung Uncal, Pedang Kebesaran, dan perlengkapan adat. Singgasana serta mahkota merupakan benda kebesaran yang memiliki nilai simbolis dan sakral, sekaligus menandai kewibawaan serta legitimasi kekuasaan Sultan.</p>
+                    <p>Kalung Uncal menghubungkan koleksi kerajaan dengan tradisi peradaban masa lampau. Sementara itu, Keris Bukit Kang dikenal dalam kisah legenda yang dikaitkan dengan asal-usul raja Kutai. Informasi semacam ini membantu membedakan nilai sejarah, fungsi adat, dan cerita yang melekat pada setiap benda.</p>
                     `
                 },
                 2: {
@@ -727,8 +913,9 @@
                     badge: "II. Makna Filosofis Simbol",
                     content: `
                         <p class="lead text-xl text-slate-700 font-medium">Setiap ukiran, warna, dan material pusaka memiliki filosofi mendalam yang mencerminkan pandangan hidup masyarakat Kutai.</p>
-                        <img src="singgasana-sultan.jpeg" alt="Detail ukiran dan mahkota kerajaan" class="w-full h-48 object-cover rounded-xl my-6">
-                        <p>Penggunaan warna kuning keemasan pada kain singgasana melambangkan kemuliaan, sementara lambang Lembuswana menggabungkan unsur kekuatan darat, udara, dan air.</p>
+                    <h3 class="text-2xl font-bold mt-8 mb-4 text-slate-800 font-serif border-l-4 border-kutai-gold pl-4">Bentuk, Warna, & Cerita Pusaka</h3>
+                    <p>Warna kuning keemasan pada kain singgasana melambangkan kemuliaan. Lambang Lembuswana memadukan unsur kekuatan darat, udara, dan air. Makna ini menunjukkan bahwa benda pusaka tidak hanya dinilai dari bahan atau keindahannya, tetapi juga dari simbol yang diwariskan bersama benda tersebut.</p>
+                    <p>Sebagian pusaka juga berkaitan dengan kegiatan adat dan upacara kebesaran, termasuk Erau. Dengan mempelajari nama, fungsi, dan kisah setiap benda, pengunjung dapat memahami peran pusaka dalam kehidupan dan identitas Kesultanan Kutai.</p>
                     `
                 },
                 3: {
@@ -736,17 +923,19 @@
                     badge: "III. Pemeliharaan & Konservasi",
                     content: `
                         <p class="lead text-xl text-slate-700 font-medium">Upaya pelestarian artefak logam, emas, dan kayu tua membutuhkan pendekatan konservasi cagar budaya profesional.</p>
-                        <img src="keramik-tiongkok.jpeg" alt="Konservasi koleksi keramik museum" class="w-full h-48 object-cover rounded-xl my-6">
-                        <p>Museum menerapkan kontrol suhu ruangan, kelembaban, serta pembersihan berkala tanpa merusak nilai keaslian benda pusaka.</p>
+                    <h3 class="text-2xl font-bold mt-8 mb-4 text-slate-800 font-serif border-l-4 border-kutai-gold pl-4">Merawat Koleksi & Memahami Keramik</h3>
+                    <p>Museum merawat koleksi melalui pengendalian suhu dan kelembapan serta pembersihan berkala yang tidak merusak keaslian benda. Benda pusaka bukan dibiarkan begitu saja; perawatan yang sesuai membantu menjaga bahan seperti logam, kayu, kain, dan keramik agar tidak cepat rusak.</p>
+                    <p>Koleksi keramik museum mencakup keramik kuno asal Tiongkok, termasuk benda dari masa Dinasti Ming dan Qing yang masuk melalui jalur perdagangan. Karena itu, tidak semua guci dibuat oleh pengrajin lokal Kutai. Keramik juga mempunyai beragam kegunaan, seperti wadah penyimpanan atau perlengkapan persembahan dan upacara, bukan hanya hiasan dinding.</p>
+                    <p>Keberadaan keramik dari luar wilayah menjadi petunjuk adanya hubungan perdagangan pada masa lalu. Benda-benda tersebut membantu menjelaskan pertukaran barang dan hubungan masyarakat Kutai dengan daerah lain.</p>
                     `
                 },
                 4: {
-                    title: "Uji Pemahaman Artefak Keraton",
-                    badge: "IV. Uji Pemahaman (10 Soal)",
+                    title: "Uji Kemampuan Artefak Keraton",
+                    badge: "IV. Uji Kemampuan (10 Soal)",
                     content: `
-                        <div class="bg-white">
+                        <div class="quiz-panel">
                             <p class="lead text-lg text-slate-600 mb-8">Pilihlah Ya atau Tidak untuk 10 pernyataan evaluasi artefak di bawah ini:</p>
-                            <form id="quiz-form" onsubmit="submitQuiz(event)" class="space-y-6">
+                            <form id="quiz-form" onsubmit="submitQuiz(event)" class="space-y-5">
                                 ${generateQuizHTML(1, "Benda pusaka kerajaan berfungsi sebagai simbol legitimasi kekuasaan Sultan.")}
                                 ${generateQuizHTML(2, "Museum Mulawarman menyimpan koleksi keramik kuno asal Tiongkok.")}
                                 ${generateQuizHTML(3, "Semua guci peninggalan di museum merupakan buatan pengrajin lokal Kutai.")}
@@ -770,8 +959,9 @@
                     badge: "I. Gagasan & Gaya Bangunan",
                     content: `
                         <p class="lead text-xl text-slate-700 font-medium">Bangunan utama museum dulunya merupakan Keraton Kesultanan yang dibangun pada dekade 1930-an pada masa Sultan Aji Muhammad Parikesit.</p>
-                        <img src="museum.jpeg" alt="Eksterior Keraton Museum Mulawarman" class="w-full h-48 object-cover rounded-xl my-6">
-                        <p>Gedung ini dirancang menggunakan gaya arsitektur Art-Deco Eropa yang dipadukan dengan fungsi tata ruang istana tradisional Nusantara.</p>
+                    <h3 class="text-2xl font-bold mt-8 mb-4 text-slate-800 font-serif border-l-4 border-kutai-gold pl-4">Perpaduan Gaya & Sejarah Pembangunan</h3>
+                    <p>Wujud luar keraton didominasi gaya Art-Deco Eropa, sedangkan susunan ruangnya tetap menjalankan fungsi dan tata ruang istana tradisional. Jadi, bangunan ini bukan rumah panggung kayu biasa: keraton yang kini menjadi museum memakai struktur beton dan memadukan beberapa pengaruh arsitektur.</p>
+                    <p>Keraton beton dibangun pada dekade 1930-an, pada masa Sultan Aji Muhammad Parikesit. Sebelum bangunan beton berdiri, keraton sebelumnya menggunakan material kayu. Pembangunan megah tersebut didukung oleh kemampuan ekonomi kesultanan pada masanya.</p>
                     `
                 },
                 2: {
@@ -779,8 +969,10 @@
                     badge: "II. Tata Ruang & Fungsi",
                     content: `
                         <p class="lead text-xl text-slate-700 font-medium">Struktur bangunan dua lantai ini dibuat dari beton kokoh garapan Hollandsche Beton Maatschappij (HBM).</p>
-                        <img src="WhatsApp Image 2026-11-11 at 10.41.32.jpeg" alt="Struktur pilar dan interior keraton" class="w-full h-48 object-cover rounded-xl my-6">
-                        <p>Tata ruang membagi area balairung depan untuk kedinasan dan area belakang untuk privat keluarga kesultanan.</p>
+                    <h3 class="text-2xl font-bold mt-8 mb-4 text-slate-800 font-serif border-l-4 border-kutai-gold pl-4">Ruang, Sirkulasi, & Struktur</h3>
+                    <p>Hollandsche Beton Maatschappij (HBM) disebut sebagai perusahaan yang merancang dan mengerjakan pembangunan keraton dengan struktur beton. Bangunan memiliki dua lantai, sehingga area tingkat bawah merupakan bagian dari bangunan dan bukan berarti museum tidak memiliki ruang bawah.</p>
+                    <p>Ruang dalam diatur menurut fungsi serta tingkat privasi, bukan secara sembarangan. Balairung bagian depan digunakan untuk keperluan kedinasan dan penerimaan, sedangkan area belakang diperuntukkan bagi ruang privat keluarga kesultanan. Tata ruang ini mencerminkan hirarki dan kebutuhan kehidupan istana.</p>
+                    <p>Ventilasi dan sirkulasi udara turut diperhatikan agar sesuai dengan iklim tropis. Dengan demikian, perancangan keraton memadukan kekuatan struktur beton, pembagian fungsi ruang, dan kebutuhan lingkungan setempat.</p>
                     `
                 },
                 3: {
@@ -788,17 +980,19 @@
                     badge: "III. Alih Fungsi Museum",
                     content: `
                         <p class="lead text-xl text-slate-700 font-medium">Setelah kesultanan menyerahkan kompleks keraton kepada negara, dilakukan penataan ulang fungsi ruang menjadi galeri pameran terbuka.</p>
-                        <img src="ruang-kramik.jpeg" alt="Tata ruang pameran museum" class="w-full h-48 object-cover rounded-xl my-6">
-                        <p>Alih fungsi ini menjaga keaslian fisik gedung sekaligus membukanya sebagai wahana edukasi publik.</p>
+                    <h3 class="text-2xl font-bold mt-8 mb-4 text-slate-800 font-serif border-l-4 border-kutai-gold pl-4">Keraton sebagai Ruang Sejarah</h3>
+                    <p>Setelah kompleks keraton diserahkan kepada pemerintah, bangunan tersebut dialihfungsikan menjadi Museum Mulawarman. Penataan sebagai ruang pameran memberi akses kepada masyarakat untuk belajar sekaligus menjaga nilai sejarah bangunan.</p>
+                    <p>Lingkungan bersejarahnya juga mencakup kompleks Makam Raja-raja Kutai yang berada di sekitar kawasan istana. Keraton, museum, dan kawasan makam bersama-sama memberikan gambaran tentang sejarah pemerintahan serta kehidupan kesultanan.</p>
+                    <p>Untuk membantu memahami perubahan bangunan, ingatlah hubungan antara masa pembangunan keraton pada 1930-an, struktur dua lantainya, dan pemanfaatannya kemudian sebagai museum. Alih fungsi tidak menghapus sejarahnya sebagai bekas istana, tetapi memperluas perannya menjadi tempat edukasi publik.</p>
                     `
                 },
                 4: {
-                    title: "Uji Pemahaman Arsitektur Keraton",
-                    badge: "IV. Uji Pemahaman (10 Soal)",
+                    title: "Uji Kemampuan Arsitektur Keraton",
+                    badge: "IV. Uji Kemampuan (10 Soal)",
                     content: `
-                        <div class="bg-white">
+                        <div class="quiz-panel">
                             <p class="lead text-lg text-slate-600 mb-8">Pilihlah Ya atau Tidak untuk 10 pernyataan evaluasi arsitektur di bawah ini:</p>
-                            <form id="quiz-form" onsubmit="submitQuiz(event)" class="space-y-6">
+                            <form id="quiz-form" onsubmit="submitQuiz(event)" class="space-y-5">
                                 ${generateQuizHTML(1, "Bangunan utama Museum dibangun pada tahun 1930-an masa Sultan A.M. Parikesit.")}
                                 ${generateQuizHTML(2, "Gedung keraton dirancang oleh Hollandsche Beton Maatschappij (HBM).")}
                                 ${generateQuizHTML(3, "Seluruh arsitektur bangunan murni mengambil konsep rumah panggung kayu biasa.")}
@@ -827,17 +1021,50 @@
                     <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed space-y-6">
                         <p>Singgasana Kesultanan Kutai Kartanegara ing Martadipura merupakan salah satu benda paling ikonik di dalam Museum Mulawarman. Singgasana ini ditempatkan tepat di tengah balairung istana.</p>
                         <p>Terbuat dari material kayu pilihan dengan ukiran halus dan dibalut kain berwarna kuning cerah. Dalam tradisi Melayu dan Kutai, warna kuning melambangkan kemuliaan, keagungan, dan kedaulatan.</p>
+                        <p>Letaknya di tengah balairung membuat singgasana menjadi titik penting dalam ruang istana. Benda ini bukan hanya tempat duduk, tetapi juga penanda kedudukan Sultan dalam acara resmi dan kehidupan pemerintahan kesultanan.</p>
+                        <p>Ukiran pada kayu memperlihatkan keterampilan para perajin, sementara kain dan warna yang digunakan memberi kesan kebesaran. Perpaduan bahan, hiasan, dan penempatannya membantu pengunjung memahami bagaimana benda istana menyampaikan makna tentang kekuasaan, kehormatan, dan tradisi.</p>
+                        <p>Saat melihat singgasana, perhatikan detail ukiran serta warna kainnya dan hubungkan dengan fungsi balairung sebagai ruang penting di istana. Koleksi ini menjadi salah satu cara untuk mengenal kehidupan kerajaan sekaligus mengapresiasi warisan seni yang terus dirawat di museum.</p>
+                    </div>
+                `
+            },
+            'ketopong': {
+                title: 'Mahkota Ketopong',
+                content: `
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-6">Mahkota Ketopong</h2>
+                    <img src="Mahkota_Ketopong.jpeg" alt="Mahkota Ketopong Kesultanan Kutai" class="w-full h-auto rounded-xl shadow-md mb-6">
+                    <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed space-y-6">
+                        <p>Ketopong adalah mahkota kebesaran yang berkaitan dengan Kesultanan Kutai Kartanegara. Keterangan pada koleksi menyebutnya sebagai mahkota emas Sultan Aji Muhammad Sulaiman. Benda ini memperlihatkan keterampilan pengerjaan logam dan seni hias yang bernilai tinggi.</p>
+                        <p>Mahkota bukan sekadar perhiasan untuk dikenakan. Dalam lingkungan kerajaan, mahkota menjadi penanda kedudukan Sultan dan lambang kewibawaan serta legitimasi pemerintahan. Bentuk, bahan, dan hiasannya menyampaikan pesan tentang kehormatan dan kebesaran kesultanan.</p>
+                        <p>Ketopong yang ditampilkan di Museum Mulawarman merupakan replika, sedangkan ketopong asli disimpan di Museum Nasional. Replika ini memungkinkan pengunjung mempelajari rupa dan arti penting mahkota dalam konteks sejarah Kutai, sekaligus mengingat bahwa benda asli memerlukan penyimpanan dan perawatan khusus untuk menjaga kelestariannya.</p>
+                        <p>Dengan mengamati detail ukiran dan bentuknya, pengunjung dapat mengenal nilai seni yang melekat pada benda pusaka kerajaan. Mahkota Ketopong juga membantu menjelaskan hubungan antara benda kebesaran, identitas Kesultanan Kutai, serta tradisi yang diwariskan dari generasi ke generasi.</p>
+                    </div>
+                `
+            },
+            'lembuswana': {
+                title: 'Lembuswana',
+                content: `
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-6">Lembuswana</h2>
+                    <img src="Hewan_Mitologi.jpeg" alt="Patung Lembuswana di Museum Mulawarman" class="w-full h-auto rounded-xl shadow-md mb-6">
+                    <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed space-y-6">
+                        <p>Lembuswana adalah makhluk mitologis yang dikenal sebagai salah satu lambang penting Kesultanan Kutai Kartanegara. Sosoknya bukan hewan yang dikenal dari dunia nyata, melainkan gambaran simbolis yang hidup dalam tradisi, seni, dan cerita masyarakat Kutai. Kehadirannya menghubungkan kisah kerajaan dengan identitas budaya daerah.</p>
+                        <p>Dalam penggambarannya, Lembuswana memiliki rupa perpaduan beberapa unsur hewan. Patung yang dapat dilihat di kawasan Museum Mulawarman menampilkan tubuh yang gagah, belalai, dan sayap. Bentuk serta detail penggambaran dapat berbeda pada berbagai karya, namun kesan makhluk yang kuat dan istimewa tetap menonjol.</p>
+                        <p>Perpaduan unsur tersebut sering dimaknai sebagai lambang kekuatan dari berbagai penjuru alam—darat, air, dan udara. Dalam konteks kesultanan, Lembuswana merepresentasikan kebesaran, kewibawaan, dan perlindungan. Makna simbolis ini sejalan dengan peran lambang kerajaan untuk menunjukkan jati diri serta nilai yang dijunjung oleh pemerintahan dan masyarakatnya.</p>
+                        <p>Patung Lembuswana yang berada di depan Museum Mulawarman juga menyambut pengunjung dan menjadi penanda visual yang mudah dikenali. Kehadirannya di lingkungan bekas keraton mengingatkan bahwa sejarah Kutai tidak hanya dapat dipelajari melalui benda pusaka dan bangunan, tetapi juga melalui lambang, legenda, dan karya seni yang diwariskan.</p>
+                        <p>Dengan mempelajari Lembuswana, pengunjung dapat melihat bagaimana sebuah makhluk mitologis menjadi bagian dari ingatan kolektif dan identitas budaya. Koleksi ini mengajak kita menghargai kekayaan cerita masyarakat Kutai sekaligus membedakan nilai simbolis sebuah legenda dari catatan tentang hewan nyata.</p>
                     </div>
                 `
             },
             'keramik': {
-                title: 'Keramik Tiongkok Kuno',
+                title: 'Koleksi Keramik',
                 content: `
-                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-6">Keramik Tiongkok Kuno</h2>
-                    <img src="keramik-tiongkok.jpeg" alt="Keramik Tiongkok Kuno" class="w-full h-auto rounded-xl shadow-md mb-6">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-6">Koleksi Keramik</h2>
+                    <img src="keramik-tiongkok.jpeg" alt="Koleksi Keramik" class="w-full h-auto rounded-xl shadow-md mb-6">
                     <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed space-y-6">
                         <p>Koleksi guci dan keramik Tiongkok di museum ini berasal dari Dinasti Ming dan Qing. Benda-benda ini masuk melalui jalur perdagangan Sungai Mahakam pada masa lampau.</p>
                         <p>Guci besar dulunya digunakan untuk penyimpanan air suci, persembahan, maupun bagian dari upacara adat kematian suku Dayak di pedalaman.</p>
+                        <p>Keramik merupakan bukti bahwa masyarakat Kutai telah terhubung dengan wilayah lain melalui perdagangan. Barang yang datang dari luar tidak hanya menunjukkan pertukaran benda, tetapi juga memperlihatkan hubungan antarmasyarakat di sepanjang jalur sungai.</p>
+                        <p>Bentuk, ukuran, bahan, dan hiasan pada setiap keramik dapat berbeda sesuai asal dan kegunaannya. Sebagian berfungsi sebagai wadah penyimpanan atau perlengkapan upacara, sehingga benda-benda ini mempunyai nilai praktis sekaligus nilai budaya.</p>
+                        <p>Koleksi ini juga mengingatkan bahwa guci di museum tidak semuanya dibuat oleh pengrajin lokal. Dengan mengamati keramik dan membaca keterangannya, pengunjung dapat mempelajari jejak perdagangan, perubahan gaya, serta cara berbagai benda digunakan dalam kehidupan masyarakat pada masa lalu.</p>
                     </div>
                 `
             },
@@ -849,6 +1076,9 @@
                     <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed space-y-6">
                         <p>Meriam-meriam besi peninggalan sejarah ditempatkan di area halaman dan sudut strategis museum sebagai simbol kekuatan militer pertahanan Kesultanan di masa lalu.</p>
                         <p>Meriam ini menjadi bukti kemampuan diplomasi dan pertahanan wilayah perairan Sungai Mahakam dari ancaman luar.</p>
+                        <p>Penempatan meriam di titik tertentu mencerminkan pentingnya pertahanan bagi sebuah kesultanan, terutama untuk menjaga lingkungan istana dan jalur perairan yang mendukung kehidupan serta perdagangan. Sungai Mahakam merupakan bagian penting dari ruang gerak masyarakat Kutai.</p>
+                        <p>Selain nilai militernya, meriam juga menjadi saksi perkembangan teknologi dan keterampilan pengolahan logam pada masanya. Bentuk, bahan, dan kondisinya dapat diamati sebagai petunjuk untuk memahami bagaimana perlengkapan pertahanan dibuat dan digunakan.</p>
+                        <p>Saat ini, meriam yang dipamerkan berfungsi sebagai sumber pembelajaran sejarah. Keberadaannya mengajak pengunjung melihat bahwa keamanan wilayah, hubungan dengan pihak luar, dan aktivitas perdagangan saling berkaitan dalam perjalanan Kesultanan Kutai.</p>
                     </div>
                 `
             },
@@ -860,6 +1090,65 @@
                     <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed space-y-6">
                         <p>Yupa adalah tiang batu bertuliskan aksara Pallawa dan bahasa Sanskerta yang memuat kisah Raja Mulawarman. Ini adalah dokumen tertulis tertua di Indonesia.</p>
                         <p>Kehadiran replika ini di museum menjadi sarana edukasi penting bahwa Kutai adalah titik nol sejarah tertulis Nusantara.</p>
+                        <p>Prasasti Yupa memberikan keterangan tertulis mengenai kehidupan Kutai pada masa awal, termasuk nama Raja Mulawarman. Isi prasasti menjadi sumber penting bagi para peneliti untuk mempelajari sejarah, bahasa, dan kehidupan masyarakat pada zamannya.</p>
+                        <p>Aksara Pallawa dan bahasa Sanskerta pada Yupa juga menunjukkan adanya pengaruh kebudayaan India di wilayah Kutai. Pengaruh tersebut berpadu dengan kehidupan setempat dan menjadi bagian dari perjalanan budaya yang berkembang di Nusantara.</p>
+                        <p>Replika yang dipamerkan membantu pengunjung mengenali bentuk prasasti dan memahami pentingnya sumber tertulis dalam kajian sejarah. Dengan membaca keterangannya, kita dapat membedakan peninggalan tertulis seperti Yupa dari tradisi lisan serta melihat bagaimana bukti sejarah digunakan untuk merangkai kisah masa lalu.</p>
+                    </div>
+                `
+            },
+            'topeng': {
+                title: 'Koleksi Topeng',
+                content: `
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-6">Koleksi Topeng</h2>
+                    <img src="Ruang_Topeng.png" alt="Koleksi Topeng Tradisional" class="w-full h-auto rounded-xl shadow-md mb-6">
+                    <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed space-y-6">
+                        <p>Koleksi topeng menampilkan karya seni tradisional yang digunakan dalam pertunjukan, upacara, atau simbol adat masyarakat Kalimantan. Setiap bentuk dan ukiran menggambarkan karakter serta makna budaya tertentu.</p>
+                        <p>Melalui koleksi ini, pengunjung dapat mengenal kekayaan nilai seni, narasi, dan tradisi yang diwariskan dalam kehidupan masyarakat Kutai dan Kalimantan.</p>
+                        <p>Dalam pertunjukan, topeng dapat membantu pemain menyampaikan tokoh atau karakter tanpa banyak kata. Bentuk wajah, ekspresi, warna, dan hiasan memberi petunjuk mengenai sifat tokoh maupun suasana yang ingin dibangun dalam sebuah cerita.</p>
+                        <p>Pembuatan topeng memerlukan keterampilan merancang bentuk dan mengolah bahan menjadi karya yang sesuai dengan kebutuhan pertunjukan atau adat. Ragamnya dapat berbeda antardaerah karena dipengaruhi oleh cerita, kebiasaan, dan nilai yang tumbuh dalam masyarakat setempat.</p>
+                        <p>Koleksi topeng di museum memberi kesempatan untuk melihat karya tersebut dari dekat dan memahami konteks penggunaannya. Pelestarian topeng beserta cerita yang menyertainya penting agar pengetahuan seni pertunjukan dan tradisi lokal tetap dapat dipelajari oleh generasi berikutnya.</p>
+                    </div>
+                `
+            },
+            'tenun': {
+                title: 'Alat Tenun Tradisional',
+                content: `
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-6">Alat Tenun Tradisional</h2>
+                    <img src="Alat_Tenun.png" alt="Alat Tenun Tradisional Kutai" class="w-full h-auto rounded-xl shadow-md mb-6">
+                    <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed space-y-6">
+                        <p>Alat tenun merupakan perangkat tradisional yang digunakan untuk mengubah benang menjadi kain melalui proses pemasukan benang lungsin dan pakan secara bergantian. Di kalangan masyarakat Kutai dan berbagai suku di Kalimantan, kegiatan menenun telah menjadi bagian penting dari kehidupan sehari-hari sekaligus sarana menjaga nilai adat, identitas, dan keterampilan turun-temurun.</p>
+                        <p>Pada umumnya, alat tenun tradisional dibuat dari kayu dengan rangka yang kokoh serta sejumlah komponen untuk memeratakan benang, mengatur pola, dan menahan kain yang sedang ditenun. Penenun menggerakkan perangkat ini secara terampil dan berulang sampai lembar kain terbentuk. Dibandingkan mesin modern, proses ini membutuhkan ketelitian tinggi, kesabaran, dan waktu yang relatif lebih lama.</p>
+                        <p>Teknik dan motif yang dihasilkan tidak hanya memperlihatkan keindahan visual, tetapi juga mengandung makna simbolis. Motif tertentu dapat melambangkan alam, kehidupan sosial, penghormatan terhadap leluhur, atau status pemakainya dalam masyarakat. Pewarnaan benang pun sering memanfaatkan bahan alami sehingga menghasilkan warna yang khas dan menunjukkan hubungan masyarakat tradisional dengan lingkungan sekitarnya.</p>
+                        <p>Kain tenun juga memiliki fungsi yang luas, seperti pakaian adat, pelengkap upacara, hiasan rumah, penutup benda penting, maupun tanda kehormatan dalam acara resmi dan pertemuan adat. Dalam tradisi Kesultanan Kutai, kain tenun menjadi salah satu hasil budaya yang mencerminkan kemahiran para pengrajin serta keharmonisan seni dengan nilai sosial masyarakat.</p>
+                        <p>Pelestarian alat tenun dan pengetahuan menenunnya merupakan upaya penting agar warisan budaya tidak hilang oleh perubahan zaman. Melalui Museum Mulawarman, alat tenun dapat dipelajari sebagai bukti kecerdasan, ketekunan, dan kreativitas masyarakat Kutai dalam menghasilkan karya tekstil bernilai seni tinggi. Pengunjung juga diharapkan dapat memahami bahwa kain tenun bukan sekadar kain, melainkan hasil budaya yang menyimpan sejarah, filosofi, dan identitas daerah.</p>
+                    </div>
+                `
+            },
+            'gamelan': {
+                title: 'Alat Musik Gamelan',
+                content: `
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-6">Alat Musik Gamelan</h2>
+                    <img src="Alat_Musik_Gamelan.png" alt="Alat Musik Gamelan" class="w-full h-auto rounded-xl shadow-md mb-6">
+                    <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed space-y-6">
+                        <p>Gamelan adalah ansambel musik tradisional yang dimainkan bersama-sama. Kata ansambel menggambarkan cara alat-alat musik yang berbeda disusun menjadi satu kesatuan: setiap instrumen memiliki peran dan pola bunyi tersendiri, tetapi semuanya saling melengkapi. Gamelan dikenal luas di berbagai daerah di Indonesia, dengan bentuk perangkat, cara memainkan, dan ciri musikal yang beragam sesuai tradisi setempat.</p>
+                        <p>Seperangkat gamelan umumnya mencakup instrumen berbahan logam seperti gong, kenong, dan bilah-bilah yang dimainkan dengan cara dipukul. Dalam sebuah pertunjukan, ada instrumen yang menandai rangkaian atau bagian penting musik, ada yang memainkan pola berulang sebagai dasar irama, dan ada pula yang mengembangkan melodi. Perpaduan bunyi dan tempo dibangun melalui kepekaan para pemain dalam mendengarkan satu sama lain.</p>
+                        <p>Memainkan gamelan membutuhkan koordinasi, konsentrasi, dan kerja sama. Pemain perlu memahami pola serta isyarat musikal agar dapat menjaga keselarasan dengan pemain lain. Karena itu, pengalaman bermusik dengan gamelan bukan hanya tentang keterampilan memainkan alat, tetapi juga tentang kebersamaan, kedisiplinan, dan kemampuan berkontribusi sebagai bagian dari kelompok.</p>
+                        <p>Gamelan dapat mengiringi berbagai bentuk seni pertunjukan dan kegiatan budaya. Suaranya memberi suasana pada tari, teater, upacara, maupun perayaan, sementara pola musiknya membantu mengatur gerak dan jalannya pertunjukan. Fungsi dan penggunaannya berbeda-beda menurut daerah dan konteks, sehingga setiap perangkat gamelan dapat menjadi pintu untuk mengenal kekayaan tradisi masyarakat yang melestarikannya.</p>
+                        <p>Keberadaan koleksi gamelan di museum memberi kesempatan kepada pengunjung untuk mengamati bentuk, bahan, dan cara kerja instrumen tradisional. Koleksi ini juga menunjukkan bahwa pengetahuan musik diwariskan melalui praktik: mendengar, berlatih, dan bermain bersama. Dengan mempelajarinya, kita dapat lebih menghargai kreativitas para pembuat instrumen serta upaya masyarakat dalam merawat seni musik tradisional agar tetap dikenal oleh generasi berikutnya.</p>
+                    </div>
+                `
+            },
+            'pusaka': {
+                title: 'Benda Pusaka',
+                content: `
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-6">Benda Pusaka</h2>
+                    <img src="Benda_Pusaka.png" alt="Benda Pusaka" class="w-full h-auto rounded-xl shadow-md mb-6">
+                    <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed space-y-6">
+                        <p>Benda pusaka adalah peninggalan yang diwariskan dari masa ke masa dan dipandang penting karena nilai sejarah, budaya, maupun kaitannya dengan kehidupan suatu masyarakat. Benda-benda tersebut dapat berupa perlengkapan upacara, perhiasan, senjata, benda rumah tangga, atau barang lain yang memiliki kisah dan fungsi khusus. Makna sebuah pusaka tidak hanya ditentukan oleh bahan atau keindahan bentuknya, tetapi juga oleh cerita, pemilik, serta tradisi yang menyertainya.</p>
+                        <p>Dalam lingkungan kerajaan dan kesultanan, pusaka dapat menjadi saksi perjalanan pemerintahan, hubungan antarkelompok, dan perubahan kehidupan masyarakat. Sebagian benda digunakan dalam kegiatan resmi atau adat, sementara yang lain disimpan dan dirawat sebagai warisan keluarga maupun komunitas. Karena itu, setiap benda perlu dipahami dengan memperhatikan konteksnya dan keterangan sejarah yang tersedia, bukan hanya berdasarkan tampilannya.</p>
+                        <p>Perawatan benda pusaka merupakan tanggung jawab penting. Bahan seperti logam, kayu, kain, atau keramik memiliki kebutuhan pelestarian yang berbeda dan dapat mengalami kerusakan akibat kelembapan, cahaya, debu, maupun cara penanganan yang kurang tepat. Museum membantu menjaga benda-benda tersebut melalui penyimpanan dan penataan yang sesuai, sekaligus menyampaikan informasi agar pengunjung dapat mempelajari nilainya dengan menghormati warisan tersebut.</p>
+                        <p>Ketika berkunjung, kita dapat mengamati bentuk, bahan, hiasan, dan bekas penggunaan pada benda pusaka untuk memperoleh gambaran tentang teknologi serta keterampilan pada zamannya. Label dan penjelasan museum membantu menghubungkan pengamatan itu dengan catatan sejarah dan tradisi setempat. Dengan demikian, benda pusaka bukan sekadar objek lama, tetapi sumber pembelajaran yang menghubungkan generasi sekarang dengan pengalaman masyarakat terdahulu.</p>
+                        <p>Melestarikan pusaka juga berarti menjaga pengetahuan dan cerita yang berkaitan dengannya. Sikap menghargai koleksi, tidak menyentuh benda tanpa izin, serta membaca informasi yang disediakan merupakan bagian sederhana dari upaya pelestarian. Melalui koleksi Benda Pusaka, pengunjung diajak memahami bahwa warisan budaya merupakan milik bersama yang perlu dirawat agar nilai sejarah dan identitasnya tetap dapat dikenal oleh generasi mendatang.</p>
                     </div>
                 `
             }
@@ -867,13 +1156,13 @@
 
         function generateQuizHTML(num, question) {
             return `
-                <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="quiz-question p-5 sm:p-6 rounded-xl">
                     <p class="font-semibold text-slate-800 mb-3 text-base">${num}. ${question}</p>
-                    <div class="flex gap-6">
-                        <label class="flex items-center gap-2 cursor-pointer bg-white px-4 py-2 rounded-lg border border-slate-200 hover:border-kutai-green">
+                    <div class="flex flex-wrap gap-3">
+                        <label class="quiz-answer flex items-center gap-2 cursor-pointer px-4 py-2 rounded-lg border">
                             <input type="radio" name="q${num}" value="ya" required class="text-kutai-green"> Ya
                         </label>
-                        <label class="flex items-center gap-2 cursor-pointer bg-white px-4 py-2 rounded-lg border border-slate-200 hover:border-kutai-green">
+                        <label class="quiz-answer flex items-center gap-2 cursor-pointer px-4 py-2 rounded-lg border">
                             <input type="radio" name="q${num}" value="tidak" class="text-kutai-green"> Tidak
                         </label>
                     </div>
@@ -916,6 +1205,7 @@
             const activeNavigation = {
                 'home-view': 'home',
                 'katalog-view': 'katalog',
+                'quiz-selection-view': 'quiz',
                 'koleksi-view': 'koleksi',
                 'koleksi-detail-view': 'koleksi',
                 'tentang-view': 'tentang'
@@ -967,6 +1257,13 @@
             showSection('course-view');
             sidebarTitle.textContent = title;
             loadLesson(1);
+        }
+
+        function startCourseQuiz(title, courseId) {
+            currentCourseId = courseId;
+            showSection('course-view');
+            sidebarTitle.textContent = title;
+            loadLesson(4);
         }
 
         function backToHome() {
@@ -1047,6 +1344,10 @@
                             <p>Jawaban Anda: <strong class="uppercase ${isCorrect ? 'text-emerald-700' : 'text-red-600'}">${userAnswer || '-'}</strong></p>
                             <p>Kunci Jawaban: <strong class="text-kutai-green uppercase">${correctAnswer}</strong></p>
                         </div>
+                        <p class="mt-3 rounded-lg bg-white/70 p-3 text-sm leading-relaxed text-slate-700">
+                            <strong class="text-kutai-green">${isCorrect ? 'Penjelasan:' : 'Mengapa jawaban ini salah:'}</strong>
+                            ${item.explanation}
+                        </p>
                     </div>
                 `;
             });
